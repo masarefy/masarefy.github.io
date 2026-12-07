@@ -91,7 +91,7 @@ input,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px
 </div>
 <div class="card"><h2 data-i="catsT"></h2><div id="cats"></div></div>
 <div class="card"><h2 data-i="txT"></h2><div id="list"></div></div>
-<div class="card"><h2 id="yh"></h2><div class="big out" id="yt" style="font-size:24px;font-weight:800;margin:4px 0 8px"></div><div id="ym"></div></div>
+<div class="card" id="yc" role="button" tabindex="0" style="cursor:pointer"><h2 id="yh"></h2><div class="big out" id="yt" style="font-size:24px;font-weight:800;margin:4px 0 8px"></div><div class="muted" id="yh2" style="font-size:12px;margin:2px 0 6px"></div><div id="ym"></div></div>
 <div class="card"><h2 data-i="recT"></h2><div id="rec"></div><p class="note" data-i="recHint"></p></div>
 <div class="card"><h2 data-i="setT"></h2>
 <p class="note" id="ccn"></p>
@@ -220,10 +220,15 @@ function reportHTML(y){const A=L_(),Y=yearData(y),c=cs(),h=(x)=>"<th>"+x+"</th>"
  o+=`<h3>${A?"Entries":"العمليات"}</h3><table><tr>${h(A?"Date":"التاريخ")}${h(A?"Time":"الوقت")}${h(A?"Type":"النوع")}${h(A?"Category":"التصنيف")}${h(A?"Amount":"المبلغ")}${h(A?"Note":"ملاحظة")}</tr>`;
  [...Y.tx].sort((a,b)=>a.d.localeCompare(b.d)||String(a.id).localeCompare(String(b.id))).forEach(x=>o+=`<tr>${d(x.d)}${d(x.tm?t12(x.tm):"")}${d(tn[x.t])}${d(x.t==="s"||x.t==="w"?"":esc(tc(x.c)))}${d(f(x.a))}${d(esc(x.n||""))}</tr>`);
  return o+"</table>"}
-function yearRender(){const A=L_(),y=cur.getFullYear(),Y=yearData(y);
+let yopen=false;
+function yearRender(){const A=L_(),y=cur.getFullYear(),Y=yearData(y),by={};
+ Y.tx.filter(x=>x.t==="e").forEach(x=>by[x.c]=(by[x.c]||0)+x.a);const ents=Object.entries(by).sort((a,b)=>b[1]-a[1]);
  $("yh").textContent=(A?"📅 Yearly expenses ":"📅 المصاريف السنوية ")+y+(A?" (Jan to Dec)":" (يناير إلى ديسمبر)");
  $("yt").textContent=f(Y.te)+" "+cs();
- $("ym").innerHTML=Y.mon.map(m=>`<div class="ymr"><span>${m.n}</span><b>${f(m.e)}</b></div>`).join("")}
+ $("ym").style.display=yopen?"":"none";
+ $("ym").innerHTML=(ents.length?ents.map(([c,v])=>`<div class="cat"><div class="t"><span>${ico("e",c)} ${tc(c)}</span><b>${f(v)}</b></div><div class="bar"><i style="width:${v/Y.te*100}%"></i></div></div>`).join(""):`<div class="empty">${A?"No expenses this year":"مفيش مصروفات السنة دي"}</div>`);
+ $("yh2").textContent=yopen?(A?"▲ Hide details":"▲ إخفاء التفاصيل"):(A?"▼ Tap to see where it was spent":"▼ دوس عشان تشوف اتصرف فين")}
+$("yc").onclick=()=>{yopen=!yopen;yearRender()};
 $("ex").onclick=()=>{const A=L_();$("et").textContent=(A?"Export year ":"تصدير سنة ")+cur.getFullYear();$("en").textContent=A?"Choose the file type. It includes monthly totals and all entries for this year.":"اختار نوع الملف. فيه إجمالي كل شهر وكل عمليات السنة دي.";$("xx").textContent=A?"📊 Excel":"📊 إكسل (Excel)";$("xp").textContent=A?"📄 PDF":"📄 بي دي إف (PDF)";$("xc").textContent=A?"Cancel":"إلغاء";$("em").classList.add("on")};
 $("xc").onclick=()=>$("em").classList.remove("on");
 $("xx").onclick=()=>{const y=cur.getFullYear(),A=L_(),html='<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="utf-8"></head><body dir="'+(A?"ltr":"rtl")+'">'+reportHTML(y)+"</body></html>";
