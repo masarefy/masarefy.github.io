@@ -15,6 +15,8 @@ header{background:#0f766e;color:#fff;padding:14px 16px 70px;text-align:center}
 header h1{margin:0;font-size:20px}
 .month{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:8px}
 .month button{background:rgba(255,255,255,.2);color:#fff;border:0;border-radius:50%;width:34px;height:34px;font-size:18px}
+.clk{display:flex;justify-content:center;gap:12px;align-items:center;margin-top:10px;font-size:14px;flex-wrap:wrap}
+.clk #ck{background:rgba(0,0,0,.25);border-radius:8px;padding:2px 10px;font-variant-numeric:tabular-nums;font-weight:700;letter-spacing:1px;direction:ltr}
 .month .mp{min-width:150px;display:flex;justify-content:center;gap:10px}
 .month .mp button{width:auto;height:auto;border-radius:8px;background:rgba(255,255,255,.18);font-size:17px;font-weight:700;padding:4px 12px}
 .pk{display:block;width:100%;text-align:right;padding:14px;margin:0 0 6px;border-radius:12px;border:1px solid #e2e8f0;background:#fff;font-size:17px;font-family:inherit}
@@ -80,7 +82,7 @@ input,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px
 </head>
 <body>
 <header><h1>💰 مصاريفي</h1>
-<div class="month"><button id="nx">›</button><span class="mp"><button id="mnb"></button><button id="yrb"></button></span><button id="pv">‹</button></div></header>
+<div class="month"><button id="nx">›</button><span class="mp"><button id="mnb"></button><button id="yrb"></button></span><button id="pv">‹</button></div><div class="clk"><span id="dn"></span><span id="ck"></span></div></header>
 <main>
 <div class="card bal"><small>المتاح معاك (بعد التحويش)</small><div class="big" id="total">0.000</div><small>د.ك</small></div>
 <div class="card bal" style="background:#fffbeb"><small>🏦 رصيد التحويش (كل الشهور)</small><div class="big" id="stot" style="color:#b45309;font-size:26px">0.000</div><small>د.ك</small></div>
@@ -127,7 +129,7 @@ const MN=["يناير","فبراير","مارس","أبريل","مايو","يون
 const ico=(t,c)=>(CL(t).find(x=>x[1]===c)||["📦"])[0];
 const key=d=>d.slice(0,7);
 const pad=n=>String(n).padStart(2,"0");
-function genRec(){let ch=false;const now=new Date(),ty=now.getFullYear(),tm=now.getMonth(),td=today();
+function genRec(){let ch=false;const td=today(),ty=+td.slice(0,4),tm=+td.slice(5,7)-1;
  D.rec.forEach(r=>{let [y,mo]=r.start.split("-").map(Number);mo--;r.done=r.done||[];
   while(y<ty||(y===ty&&mo<=tm)){const k=y+"-"+pad(mo+1);
    if(!r.done.includes(k)){const dim=new Date(y,mo+1,0).getDate(),ds=k+"-"+pad(Math.min(r.day,dim));
@@ -152,17 +154,22 @@ function render(){
  $("cats").innerHTML=ents.length?ents.map(([c,v])=>`<div class="cat"><div class="t"><span>${ico("e",c)} ${c}</span><b>${f(v)}</b></div><div class="bar"><i style="width:${v/exp*100}%"></i></div></div>`).join(""):'<div class="empty">مفيش مصروفات الشهر ده</div>';
  const L=[...m].sort((a,b)=>b.d.localeCompare(a.d)||String(b.id).localeCompare(String(a.id)));
  $("rec").innerHTML=D.rec.length?D.rec.map(r=>`<div class="tx"><div class="ic">${ico(r.t,r.c)}</div><div class="m"><div>${r.c}${r.n?" · "+esc(r.n):""}</div><small>كل شهر يوم ${r.day}</small></div><div class="a ${r.t==="e"?"out":r.t==="i"?"in":r.t==="s"?"sv":"wd"}">${r.t==="e"||r.t==="s"?"-":"+"}${f(r.a)}</div><button data-r="${r.id}" aria-label="إيقاف">✕</button></div>`).join(""):'<div class="empty">مفيش عمليات شهرية</div>';
- $("list").innerHTML=L.length?L.map(t=>`<div class="tx"><div class="ic">${ico(t.t,t.c)}</div><div class="m"><div>${t.c}</div><small>${t.d}${t.n?" · "+esc(t.n):""}</small></div><div class="a ${t.t==="e"?"out":t.t==="i"?"in":t.t==="s"?"sv":"wd"}">${t.t==="e"||t.t==="s"?"-":"+"}${f(t.a)}</div><button data-id="${t.id}" aria-label="حذف">🗑</button></div>`).join(""):'<div class="empty">مفيش عمليات</div>';
+ $("list").innerHTML=L.length?L.map(t=>`<div class="tx"><div class="ic">${ico(t.t,t.c)}</div><div class="m"><div>${t.c}</div><small>${t.d}${t.tm?" · "+t.tm:""}${t.n?" · "+esc(t.n):""}</small></div><div class="a ${t.t==="e"?"out":t.t==="i"?"in":t.t==="s"?"sv":"wd"}">${t.t==="e"||t.t==="s"?"-":"+"}${f(t.a)}</div><button data-id="${t.id}" aria-label="حذف">🗑</button></div>`).join(""):'<div class="empty">مفيش عمليات</div>';
 }
 function esc(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function fillCats(){$("cat").innerHTML=CL(type).map(x=>`<option value="${x[1]}">${x[0]} ${x[1]}</option>`).join("")}
 function setType(t){type=t;["e","i","s","w"].forEach(k=>$("t"+k).className=k+(t===k?" on":""));fillCats();const hide=t==="s"||t==="w";$("cat").style.display=hide?"none":"";$("cl").style.display=hide?"none":""}
-const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const TZ="Asia/Kuwait";
+const today=()=>new Intl.DateTimeFormat("en-CA",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+const nowTm=()=>new Intl.DateTimeFormat("en-GB",{timeZone:TZ,hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date());
+function tick(){const n=new Date();
+ $("dn").textContent=new Intl.DateTimeFormat("ar-KW-u-nu-latn",{timeZone:TZ,weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(n);
+ $("ck").textContent=new Intl.DateTimeFormat("en-GB",{timeZone:TZ,hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(n)}
 $("add").onclick=()=>{setType("e");$("amt").value="";$("note").value="";$("dt").value=today();$("rp").checked=false;$("md").classList.add("on");setTimeout(()=>$("amt").focus(),100)};
 $("cx").onclick=()=>$("md").classList.remove("on");
 ["e","i","s","w"].forEach(k=>$("t"+k).onclick=()=>setType(k));
 $("sv").onclick=()=>{const a=parseFloat($("amt").value);if(!(a>0)){alert("اكتب مبلغ صحيح");return}
- const dv=$("dt").value||today(),tx={id:Date.now(),t:type,a:Math.round(a*1000)/1000,c:$("cat").value,n:$("note").value.trim(),d:dv};
+ const dv=$("dt").value||today(),tx={id:Date.now(),t:type,a:Math.round(a*1000)/1000,c:$("cat").value,n:$("note").value.trim(),d:dv,tm:nowTm()};
  if($("rp").checked){const r={id:"r"+Date.now(),t:tx.t,a:tx.a,c:tx.c,n:tx.n,day:parseInt(dv.slice(8)),start:dv.slice(0,7),done:[dv.slice(0,7)]};tx.rid=r.id;D.rec.push(r)}
  D.tx.push(tx);genRec();
  save();$("md").classList.remove("on");render()};
@@ -183,7 +190,7 @@ $("ob").onclick=()=>{const v=prompt("الرصيد اللي معاك دلوقتي
 $("bk").onclick=()=>{const b=new Blob([JSON.stringify(D)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="masarefy-backup-"+today()+".json";document.body.appendChild(a);a.click();a.remove()};
 $("rs").onclick=()=>$("file").click();
 $("file").onchange=e=>{const fl=e.target.files[0];if(!fl)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(!Array.isArray(j.tx))throw 0;if(confirm("هيتم استبدال البيانات الحالية بالنسخة دي. متأكد؟")){D={tx:j.tx,goal:j.goal||0,open:j.open||0,rec:j.rec||[]};save();render()}}catch(x){alert("الملف ده مش نسخة صحيحة")}};r.readAsText(fl);e.target.value=""};
-genRec();render();
+genRec();render();tick();setInterval(tick,1000);
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
 </script>
 </body>
