@@ -151,7 +151,7 @@ lkCur:["الرقم السري الحالي","Current PIN"],lkNew:["الرقم ا
 lkMis:["الرقمين مش متطابقين","The two entries do not match"],lkShort:["لازم ٤ خانات على الأقل","At least 4 characters"],lkSave:["حفظ","Save"],lkSet:["تعيين رقم سري","Set a PIN"],
 lkWait:["حاول تاني بعد ","Try again in "],lkSec:[" ثانية"," s"],lkNoBio:["البصمة/الوش غير متاحة على الجهاز ده أو في المتصفح ده","Biometrics not available on this device or browser"],
 lkBioFail:["معملتش البصمة، استخدم الرقم السري","Biometric failed, use your PIN"],lkUns:["القفل غير مدعوم في المتصفح ده","Lock is not supported in this browser"],
-title:["💰 مصاريفي","💰 My Expenses"],bal:["المتاح معاك (بعد التحويش)","Available (after savings)"],stot:["🏦 رصيد التحويش (كل الشهور)","🏦 Savings balance (all months)"],
+title:["💰 مصاريفي","💰 My Expenses"],bal:["المتاح معاك","Available"],stot:["🏦 رصيد التحويش (كل الشهور)","🏦 Savings balance (all months)"],
 minc:["دخل الشهر","Income this month"],mexp:["مصروف الشهر","Spent this month"],msav:["حوشت الشهر","Saved this month"],
 goalT:["🎯 هدف التحويش","🎯 Savings goal"],goalEdit:["تعديل الهدف","Edit goal"],catsT:["📊 المصروف حسب التصنيف","📊 Spending by category"],
 txT:["🧾 العمليات","🧾 Transactions"],recT:["🔁 العمليات الشهرية (تتسجل لوحدها)","🔁 Monthly repeats (added automatically)"],
@@ -290,7 +290,7 @@ function applyLang(){const en=L_();
  const c=ctry(),d=c[5];$("amt").step=d?"0."+"0".repeat(d-1)+"1":"1";$("amt").placeholder=d?"0."+"0".repeat(d):"0";
  $("al").textContent=(en?"Amount (":"المبلغ (")+cs()+")";
  $("ccn").textContent=en?`Currency: ${c[3]} · ${d} decimals · Time zone: ${c[6]}`:`العملة: ${c[4]} (${c[3]}) · ${d} خانات عشرية · التوقيت: ${c[6]}`;
- fillCountries();fillCur();fillCats();render();tick();$("ex").textContent=en?"📤 Export":"📤 تصدير";$("sh").textContent=en?"🔗 Share the app":"🔗 مشاركة الأب";$("rz").textContent=en?"🗑️ Delete all data":"🗑️ حذف كل البيانات"}
+ fillCountries();fillCur();fillCats();render();tick();$("ex").textContent=en?"📤 Export":"📤 تصدير";$("sh").textContent=en?"🔗 Share the app":"🔗 مشاركة التطبيق";$("rz").textContent=en?"🗑️ Delete all data":"🗑️ حذف كل البيانات"}
 $("lg").onclick=()=>{D.set.lang=L_()?"ar":"en";save();applyLang()};
 $("cc").onchange=e=>{const n=eff(CC.find(c=>c[0]===e.target.value)),o=ctry();
  if(n[3]!==o[3]&&hasData()){const msg=L_()?`Currency will change from ${o[3]} to ${n[3]}.\nYour saved amounts are NOT converted: they keep the same numbers and just show ${n[3]}.\nContinue?`:`العملة هتتغير من ${o[4]} إلى ${n[4]}.\nالأرقام المسجلة مش هتتحول: هتفضل نفس الأرقام وتظهر بالعملة الجديدة.\nتكمل؟`;
