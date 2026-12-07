@@ -119,7 +119,7 @@ input,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px
 </div></div>
 
 <script>
-const CC=[["KW","الكويت","Kuwait","KWD","د.ك",3,"Asia/Kuwait"],["EG","مصر","Egypt","EGP","ج.م",2,"Africa/Cairo"],["SA","السعودية","Saudi Arabia","SAR","ر.س",2,"Asia/Riyadh"],["AE","الإمارات","United Arab Emirates","AED","د.إ",2,"Asia/Dubai"],["QA","قطر","Qatar","QAR","ر.ق",2,"Asia/Qatar"],["BH","البحرين","Bahrain","BHD","د.ب",3,"Asia/Bahrain"],["OM","عُمان","Oman","OMR","ر.ع",3,"Asia/Muscat"],["IQ","العراق","Iraq","IQD","د.ع",3,"Asia/Baghdad"],["JO","الأردن","Jordan","JOD","د.أ",3,"Asia/Amman"],["LB","لبنان","Lebanon","LBP","ل.ل",2,"Asia/Beirut"],["SY","سوريا","Syria","SYP","ل.س",2,"Asia/Damascus"],["YE","اليمن","Yemen","YER","ر.ي",2,"Asia/Aden"],["PS","فلسطين","Palestine","USD","$",2,"Asia/Gaza"],["LY","ليبيا","Libya","LYD","د.ل",3,"Africa/Tripoli"],["TN","تونس","Tunisia","TND","د.ت",3,"Africa/Tunis"],["DZ","الجزائر","Algeria","DZD","د.ج",2,"Africa/Algiers"],["MA","المغرب","Morocco","MAD","د.م",2,"Africa/Casablanca"],["SD","السودان","Sudan","SDG","ج.س",2,"Africa/Khartoum"],["MR","موريتانيا","Mauritania","MRU","أ.م",2,"Africa/Nouakchott"],["SO","الصومال","Somalia","SOS","ش.ص",2,"Africa/Mogadishu"],["DJ","جيبوتي","Djibouti","DJF","ف.ج",0,"Africa/Djibouti"],["KM","جزر القمر","Comoros","KMF","ف.ق",0,"Indian/Comoro"],["US","الولايات المتحدة","United States","USD","$",2,"America/New_York"]];
+const CC=[["EG","مصر","Egypt","EGP","ج.م",2,"Africa/Cairo"],["KW","الكويت","Kuwait","KWD","د.ك",3,"Asia/Kuwait"],["SA","السعودية","Saudi Arabia","SAR","ر.س",2,"Asia/Riyadh"],["AE","الإمارات","United Arab Emirates","AED","د.إ",2,"Asia/Dubai"],["QA","قطر","Qatar","QAR","ر.ق",2,"Asia/Qatar"],["BH","البحرين","Bahrain","BHD","د.ب",3,"Asia/Bahrain"],["OM","عُمان","Oman","OMR","ر.ع",3,"Asia/Muscat"],["IQ","العراق","Iraq","IQD","د.ع",3,"Asia/Baghdad"],["JO","الأردن","Jordan","JOD","د.أ",3,"Asia/Amman"],["LB","لبنان","Lebanon","LBP","ل.ل",2,"Asia/Beirut"],["SY","سوريا","Syria","SYP","ل.س",2,"Asia/Damascus"],["YE","اليمن","Yemen","YER","ر.ي",2,"Asia/Aden"],["PS","فلسطين","Palestine","USD","$",2,"Asia/Gaza"],["LY","ليبيا","Libya","LYD","د.ل",3,"Africa/Tripoli"],["TN","تونس","Tunisia","TND","د.ت",3,"Africa/Tunis"],["DZ","الجزائر","Algeria","DZD","د.ج",2,"Africa/Algiers"],["MA","المغرب","Morocco","MAD","د.م",2,"Africa/Casablanca"],["SD","السودان","Sudan","SDG","ج.س",2,"Africa/Khartoum"],["MR","موريتانيا","Mauritania","MRU","أ.م",2,"Africa/Nouakchott"],["SO","الصومال","Somalia","SOS","ش.ص",2,"Africa/Mogadishu"],["DJ","جيبوتي","Djibouti","DJF","ف.ج",0,"Africa/Djibouti"],["KM","جزر القمر","Comoros","KMF","ف.ق",0,"Indian/Comoro"],["US","الولايات المتحدة","United States","USD","$",2,"America/New_York"]];
 const T={
 title:["💰 مصاريفي","💰 My Expenses"],bal:["المتاح معاك (بعد التحويش)","Available (after savings)"],stot:["🏦 رصيد التحويش (كل الشهور)","🏦 Savings balance (all months)"],
 minc:["دخل الشهر","Income this month"],mexp:["مصروف الشهر","Spent this month"],msav:["حوشت الشهر","Saved this month"],
@@ -157,7 +157,7 @@ D.rec=D.rec||[];D.set=D.set||(stored?{cc:"KW",lang:"ar"}:detect());
 if(!stored)localStorage.setItem(K,JSON.stringify(D));
 const $=id=>document.getElementById(id);
 const save=()=>localStorage.setItem(K,JSON.stringify(D));
-const base=()=>CC.find(c=>c[0]===D.set.cc)||CC[0];
+const base=()=>CC.find(c=>c[0]===D.set.cc)||CC.find(c=>c[0]==="KW");
 const eff=c=>D.set.usd&&c[3]!=="USD"?[c[0],c[1],c[2],"USD","$",2,c[6]]:c;
 const ctry=()=>eff(base());
 const L_=()=>D.set.lang==="en"?1:0;
