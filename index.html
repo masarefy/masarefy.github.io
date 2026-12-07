@@ -375,7 +375,7 @@ async function lkRender(){const c=lkGet(),b1=$("lkb1"),b2=$("lkb2"),b3=$("lkb3")
  if(!lkOK){$("lks").textContent=t("lkUns");b1.style.display=b2.style.display=b3.style.display=b4.style.display="none";return}
  const av=await lkBioAvail();b4.style.display="none";
  const enBio=async()=>{if(!confirm(t("lkBioWarn")))return;const id=await lkBioCreate();if(!id){$("lks").textContent=t("lkNoBio");return}const cc=lkGet()||{s:null,h:null};cc.cred=id;lkSet(cc);lkRender()};
- if(!c){$("lks").textContent=t("lkOff")+" "+t("lkChoose");
+ if(!c){$("lks").textContent=t("lkOff")+(av?" "+t("lkChoose"):"");
   b1.style.display="";b1.textContent=t("lkEnPin");b1.onclick=()=>lkModal("on");
   b2.style.display=av?"":"none";b2.textContent=t("lkEnBio");b2.onclick=enBio;b3.style.display="none";return}
  const hp=!!c.h,hb=!!c.cred;
@@ -391,7 +391,7 @@ async function lkRender(){const c=lkGet(),b1=$("lkb1"),b2=$("lkb2"),b3=$("lkb3")
 $("lku").onclick=lkTry;$("lkp").onkeydown=e=>{if(e.key==="Enter")lkTry()};$("lkbi").onclick=lkBioUnlock;
 $("lkf").onclick=()=>{if(confirm(t("lkForgotMsg"))&&confirm(t("lkForgotMsg"))){localStorage.removeItem(K);localStorage.removeItem(LK);location.reload()}};
 document.addEventListener("visibilitychange",()=>{if(document.hidden)lkHid=Date.now();else if(lkGet()&&lkHid&&Date.now()-lkHid>30000&&!document.documentElement.classList.contains("locked")){lkShow();setTimeout(lkBioUnlock,300)}});
-{const _al=applyLang;applyLang=function(){_al.apply(null,arguments);lkRender();if(document.documentElement.classList.contains("locked")){$("lkt").textContent=t("lkEnter");$("lku").textContent=t("lkUnlock");$("lkf").textContent=t("lkForgot");$("lkbi").textContent=t("lkBio")}}}
+{const _al=applyLang;applyLang=function(){_al.apply(null,arguments);lkRender();if(document.documentElement.classList.contains("locked")){$("lkt").textContent=(lkGet()||{}).h?t("lkEnter"):t("lkBio");$("lku").textContent=t("lkUnlock");$("lkf").textContent=t("lkForgot");$("lkbi").textContent=t("lkBio")}}}
 if(lkGet()&&!lkOK){lkSet(null);document.documentElement.classList.remove("locked")}
 if(document.documentElement.classList.contains("locked")){lkShow()}
 
