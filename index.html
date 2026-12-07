@@ -10,11 +10,10 @@
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:#f1f5f4;color:#0f172a;padding-bottom:90px}
-header{background:#0f766e;color:#fff;padding:88px 16px 70px;text-align:center;position:relative}
+header{background:#0f766e;color:#fff;padding:52px 16px 70px;text-align:center;position:relative}
 header h1{margin:0;font-size:20px}
 #cc{position:absolute;top:12px;inset-inline-start:12px;width:132px;max-width:38%;background:rgba(255,255,255,.2);color:#fff;border:0;border-radius:10px;padding:6px 8px;font-size:13px;font-weight:700;font-family:inherit;text-overflow:ellipsis;appearance:auto}
-#cur{position:absolute;top:46px;inset-inline-start:12px;width:132px;max-width:38%;background:rgba(255,255,255,.2);color:#fff;border:0;border-radius:10px;padding:6px 8px;font-size:13px;font-weight:700;font-family:inherit;text-overflow:ellipsis;appearance:auto}
-#cc option,#cur option{color:#0f172a;background:#fff}
+#cc option{color:#0f172a;background:#fff}
 #lg{position:absolute;top:12px;inset-inline-end:12px;background:rgba(255,255,255,.2);color:#fff;border:0;border-radius:10px;padding:6px 12px;font-size:14px;font-weight:700;font-family:inherit}
 .month{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:8px}
 .month>button{background:rgba(255,255,255,.2);color:#fff;border:0;border-radius:50%;width:34px;height:34px;font-size:18px}
@@ -79,7 +78,7 @@ input,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px
 </style>
 </head>
 <body>
-<header><select id="cc" aria-label="country"></select><select id="cur" aria-label="currency"></select><button id="lg"></button><h1 data-i="title"></h1>
+<header><select id="cc" aria-label="country"></select><button id="lg"></button><h1 data-i="title"></h1>
 <div class="month"><button id="pv"></button><span class="mp"><button id="mnb"></button><button id="yrb"></button></span><button id="nx"></button></div>
 <div class="clk"><span id="dn"></span><span id="ck"></span></div></header>
 <main>
@@ -97,6 +96,7 @@ input,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px
 <div class="card"><h2 data-i="recT"></h2><div id="rec"></div><p class="note" data-i="recHint"></p></div>
 <div class="card"><h2 data-i="setT"></h2>
 <p class="note" id="ccn"></p>
+<label id="cl2" style="display:block;margin-top:12px;font-size:13px;color:#475569"></label><select id="cur" style="width:100%;padding:10px;border-radius:10px;border:1px solid #cbd5e1;font-family:inherit;font-size:15px;background:#fff"></select>
 <div class="tools" style="margin-top:12px"><button id="bk" data-i="backup"></button><button id="rs" data-i="restore"></button><button id="ob" data-i="opening"></button><button id="ex"></button></div>
 <input type="file" id="file" accept=".json,application/json" hidden>
 <p class="note" data-i="bkNote"></p></div>
@@ -212,7 +212,7 @@ function render(){
 }
 function fillCats(){$("cat").innerHTML=CL(type).map(x=>`<option value="${x[1]}">${x[0]} ${tc(x[1])}</option>`).join("")}
 function setType(ty){type=ty;["e","i","s","w"].forEach(k=>$("t"+k).className=k+(ty===k?" on":""));fillCats();const h=ty==="s"||ty==="w";$("cat").style.display=h?"none":"";$("cl").style.display=h?"none":""}
-function fillCur(){const b=base();$("cur").innerHTML=`<option value="own">${L_()?b[3]:b[4]+" · "+b[3]}</option>`+(b[3]!=="USD"?`<option value="usd">${L_()?"USD":"$ · USD"}</option>`:"");$("cur").value=D.set.usd&&b[3]!=="USD"?"usd":"own"}
+function fillCur(){const b=base(),A=L_();$("cur").innerHTML=`<option value="own">${A?b[2]+" ("+b[3]+")":b[1]+" ("+b[3]+")"}</option>`+(b[3]!=="USD"?`<option value="usd">${A?"US Dollar (USD)":"الدولار الأمريكي (USD)"}</option>`:"");$("cur").value=D.set.usd&&b[3]!=="USD"?"usd":"own";$("cl2").textContent=A?"Currency":"العملة"}
 function fillCountries(){$("cc").innerHTML=CC.map(c=>`<option value="${c[0]}"${c[0]===D.set.cc?" selected":""}>${L_()?c[2]:c[1]}</option>`).join("")}
 
 function yearData(y){const A=L_(),M=MN(),ys=String(y),tx=D.tx.filter(x=>x.d.slice(0,4)===ys);
