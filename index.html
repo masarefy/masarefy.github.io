@@ -100,12 +100,13 @@ input,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px
 <div class="tools" style="margin-top:12px"><button id="bk" data-i="backup"></button><button id="rs" data-i="restore"></button><button id="ob" data-i="opening"></button><button id="ex"></button></div>
 <input type="file" id="file" accept=".json,application/json" hidden>
 <p class="note" data-i="bkNote"></p></div>
-<button id="rz" style="width:100%;margin:4px 0 90px;padding:13px;border-radius:12px;border:1px solid #fca5a5;background:#fff;color:#b91c1c;font-family:inherit;font-size:15px;font-weight:700"></button>
+<button id="sh" style="width:100%;margin:4px 0 8px;padding:13px;border-radius:12px;border:1px solid #99f6e4;background:#f0fdfa;color:#0f766e;font-family:inherit;font-size:15px;font-weight:700"></button>
+<button id="rz" style="width:100%;margin:0 0 90px;padding:13px;border-radius:12px;border:1px solid #fca5a5;background:#fff;color:#b91c1c;font-family:inherit;font-size:15px;font-weight:700"></button>
 </main>
 <button class="fab" id="add" data-i="add"></button>
 
 <div class="modal" id="sm"><div class="sheet"><h2 id="st"></h2><div id="sl"></div><div class="btns"><button class="s" id="sx"></button></div></div></div>
-<div class="modal" id="em"><div class="sheet"><h2 id="et"></h2><p class="note" id="en"></p><div class="btns" style="flex-direction:column"><button class="p" id="xx"></button><button class="p" id="xp"></button><button class="s" id="xc"></button></div></div></div>
+<div class="modal" id="em"><div class="sheet"><h2 id="et"></h2><p class="note" id="en"></p><div class="btns" style="flex-direction:column"><button class="p" id="xx"></button><button class="p" id="xp"></button><button class="p" id="xs" style="display:none"></button><button class="s" id="xc"></button></div></div></div>
 <div id="pr"></div>
 <div class="modal" id="pm"><div class="sheet"><h2 id="pt"></h2><div id="pl"></div><div class="btns"><button class="s" id="px" data-i="close"></button></div></div></div>
 <div class="modal" id="md"><div class="sheet">
@@ -239,10 +240,15 @@ $("rz").onclick=()=>{const A=L_();
  if(!confirm(A?"Reset ALL data? This deletes every entry, savings, goal, opening balance and monthly repeat. It cannot be undone (save a backup first if unsure).":"متأكد؟ هتتمسح كل البيانات: كل العمليات والتحويش والهدف والرصيد الافتتاحي والعمليات الشهرية، ومش هينفع ترجعها (احفظ نسخة احتياطية الأول لو مش متأكد)."))return;
  if(!confirm(A?"Last check: delete everything now?":"تأكيد أخير: تمسح كل حاجة دلوقتي؟"))return;
  D.tx=[];D.goal=0;D.open=0;D.rec=[];delete D.gh;yopen=false;save();applyLang()};
-$("ex").onclick=()=>{const A=L_();$("et").textContent=(A?"Export year ":"تصدير سنة ")+cur.getFullYear();$("en").textContent=A?"Choose the file type. It includes monthly totals and all entries for this year.":"اختار نوع الملف. فيه إجمالي كل شهر وكل عمليات السنة دي.";$("xx").textContent=A?"📊 Excel":"📊 إكسل (Excel)";$("xp").textContent=A?"📄 PDF":"📄 بي دي إف (PDF)";$("xc").textContent=A?"Cancel":"إلغاء";$("em").classList.add("on")};
+$("sh").onclick=async()=>{const A=L_(),u="https://masarefy.github.io/",t=A?"Masarefy: a free expense tracker":"مصاريفي: تطبيق مجاني لتسجيل المصاريف";
+ if(navigator.share){try{await navigator.share({title:t,text:t,url:u})}catch(e){}return}
+ try{await navigator.clipboard.writeText(u);alert(A?"Link copied:\n"+u:"تم نسخ الرابط:\n"+u)}catch(e){prompt(A?"Copy the link:":"انسخ الرابط:",u)}};
+$("ex").onclick=()=>{const A=L_();$("et").textContent=(A?"Export year ":"تصدير سنة ")+cur.getFullYear();$("en").textContent=A?"Choose the file type. It includes monthly totals and all entries for this year.":"اختار نوع الملف. فيه إجمالي كل شهر وكل عمليات السنة دي.";$("xx").textContent=A?"📊 Excel":"📊 إكسل (Excel)";$("xp").textContent=A?"📄 PDF":"📄 بي دي إف (PDF)";$("xc").textContent=A?"Cancel":"إلغاء";$("xx").textContent=A?"📊 Excel (save file)":"📊 إكسل: حفظ الملف";$("xp").textContent=A?"📄 PDF (print or save as PDF)":"📄 PDF: طباعة أو حفظ PDF";$("xs").style.display=canShareXls()?"":"none";$("xs").textContent=A?"📤 Send Excel (share)":"📤 إرسال الإكسل (مشاركة)";$("en").textContent=(A?"Choose the file type. For PDF, in the print screen pick Share or Save as PDF. ":"اختار نوع الملف. في PDF، من شاشة الطباعة اختار مشاركة أو حفظ PDF. ")+(A?"It includes monthly totals and all entries for this year.":"فيه إجمالي كل شهر وكل عمليات السنة دي.");$("em").classList.add("on")};
 $("xc").onclick=()=>$("em").classList.remove("on");
-$("xx").onclick=()=>{const y=cur.getFullYear(),A=L_(),html='<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="utf-8"></head><body dir="'+(A?"ltr":"rtl")+'">'+reportHTML(y)+"</body></html>";
- const b=new Blob(["\ufeff"+html],{type:"application/vnd.ms-excel;charset=utf-8"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="masarefy-"+y+".xls";document.body.appendChild(a);a.click();a.remove();$("em").classList.remove("on")};
+const xlsFile=()=>{const y=cur.getFullYear(),A=L_(),html='<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="utf-8"></head><body dir="'+(A?"ltr":"rtl")+'">'+reportHTML(y)+"</body></html>";return{name:"masarefy-"+y+".xls",blob:new Blob(["\ufeff"+html],{type:"application/vnd.ms-excel;charset=utf-8"})}};
+const canShareXls=()=>{try{return !!(navigator.canShare&&window.File&&navigator.canShare({files:[new File(["a"],"a.xls",{type:"application/vnd.ms-excel"})]}))}catch(e){return false}};
+$("xx").onclick=()=>{const f0=xlsFile(),a=document.createElement("a");a.href=URL.createObjectURL(f0.blob);a.download=f0.name;document.body.appendChild(a);a.click();a.remove();$("em").classList.remove("on")};
+$("xs").onclick=()=>{const f0=xlsFile();navigator.share({files:[new File([f0.blob],f0.name,{type:"application/vnd.ms-excel"})],title:f0.name}).catch(()=>{});$("em").classList.remove("on")};
 $("xp").onclick=()=>{const y=cur.getFullYear();$("pr").innerHTML=reportHTML(y);$("em").classList.remove("on");document.body.classList.add("printing");setTimeout(()=>{window.print();setTimeout(()=>{document.body.classList.remove("printing");$("pr").innerHTML=""},500)},150)};
 function applyLang(){const en=L_();
  document.documentElement.lang=en?"en":"ar";document.documentElement.dir=en?"ltr":"rtl";
@@ -254,7 +260,7 @@ function applyLang(){const en=L_();
  const c=ctry(),d=c[5];$("amt").step=d?"0."+"0".repeat(d-1)+"1":"1";$("amt").placeholder=d?"0."+"0".repeat(d):"0";
  $("al").textContent=(en?"Amount (":"المبلغ (")+cs()+")";
  $("ccn").textContent=en?`Currency: ${c[3]} · ${d} decimals · Time zone: ${c[6]}`:`العملة: ${c[4]} (${c[3]}) · ${d} خانات عشرية · التوقيت: ${c[6]}`;
- fillCountries();fillCur();fillCats();render();tick();$("ex").textContent=en?"📤 Export":"📤 تصدير";$("rz").textContent=en?"🗑️ Reset all data":"🗑️ تصفير كل البيانات"}
+ fillCountries();fillCur();fillCats();render();tick();$("ex").textContent=en?"📤 Export":"📤 تصدير";$("sh").textContent=en?"🔗 Share the app":"🔗 مشاركة الأب";$("rz").textContent=en?"🗑️ Reset all data":"🗑️ تصفير كل البيانات"}
 $("lg").onclick=()=>{D.set.lang=L_()?"ar":"en";save();applyLang()};
 $("cc").onchange=e=>{const n=eff(CC.find(c=>c[0]===e.target.value)),o=ctry();
  if(n[3]!==o[3]&&D.tx.length+D.open>0){const msg=L_()?`Currency will change from ${o[3]} to ${n[3]}.\nYour saved amounts are NOT converted: they keep the same numbers and just show ${n[3]}.\nContinue?`:`العملة هتتغير من ${o[4]} إلى ${n[4]}.\nالأرقام المسجلة مش هتتحول: هتفضل نفس الأرقام وتظهر بالعملة الجديدة.\nتكمل؟`;
