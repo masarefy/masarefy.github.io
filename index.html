@@ -107,7 +107,7 @@ input,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px
 <div class="tools" style="margin-top:12px"><button id="bk" data-i="backup"></button><button id="rs" data-i="restore"></button><button id="ob" data-i="opening"></button><button id="ex"></button></div>
 <input type="file" id="file" accept=".json,application/json" hidden>
 <p class="note" data-i="bkNote"></p></div>
-<div class="card" id="lkcard"><h2 data-i="lockT"></h2><p class="note" id="lks"></p><div class="tools"><button id="lkb1"></button><button id="lkb2"></button><button id="lkb3"></button></div><p class="note" data-i="lkNote"></p></div>
+<div class="card" id="lkcard"><h2 data-i="lockT"></h2><p class="note" id="lks"></p><div class="tools"><button id="lkb1"></button><button id="lkb2"></button><button id="lkb3"></button><button id="lkb4"></button></div><p class="note" data-i="lkNote"></p></div>
 <button id="sh" style="width:100%;margin:4px 0 8px;padding:13px;border-radius:12px;border:1px solid #99f6e4;background:#f0fdfa;color:#0f766e;font-family:inherit;font-size:15px;font-weight:700"></button>
 <button id="rz" style="width:100%;margin:0 0 4px;padding:13px;border-radius:12px;border:1px solid #fca5a5;background:#fff;color:#b91c1c;font-family:inherit;font-size:15px;font-weight:700"></button>
 <div class="cp" dir="rtl">جميع الحقوق محفوظة M.Abbas 2026</div>
@@ -141,7 +141,7 @@ input,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px
 <script>
 const CC=[["EG","مصر","Egypt","EGP","ج.م",2,"Africa/Cairo"],["KW","الكويت","Kuwait","KWD","د.ك",3,"Asia/Kuwait"],["SA","السعودية","Saudi Arabia","SAR","ر.س",2,"Asia/Riyadh"],["AE","الإمارات","United Arab Emirates","AED","د.إ",2,"Asia/Dubai"],["QA","قطر","Qatar","QAR","ر.ق",2,"Asia/Qatar"],["BH","البحرين","Bahrain","BHD","د.ب",3,"Asia/Bahrain"],["OM","عُمان","Oman","OMR","ر.ع",3,"Asia/Muscat"],["IQ","العراق","Iraq","IQD","د.ع",3,"Asia/Baghdad"],["JO","الأردن","Jordan","JOD","د.أ",3,"Asia/Amman"],["LB","لبنان","Lebanon","LBP","ل.ل",2,"Asia/Beirut"],["SY","سوريا","Syria","SYP","ل.س",2,"Asia/Damascus"],["YE","اليمن","Yemen","YER","ر.ي",2,"Asia/Aden"],["PS","فلسطين","Palestine","USD","$",2,"Asia/Gaza"],["LY","ليبيا","Libya","LYD","د.ل",3,"Africa/Tripoli"],["TN","تونس","Tunisia","TND","د.ت",3,"Africa/Tunis"],["DZ","الجزائر","Algeria","DZD","د.ج",2,"Africa/Algiers"],["MA","المغرب","Morocco","MAD","د.م",2,"Africa/Casablanca"],["SD","السودان","Sudan","SDG","ج.س",2,"Africa/Khartoum"],["MR","موريتانيا","Mauritania","MRU","أ.م",2,"Africa/Nouakchott"],["SO","الصومال","Somalia","SOS","ش.ص",2,"Africa/Mogadishu"],["DJ","جيبوتي","Djibouti","DJF","ف.ج",0,"Africa/Djibouti"],["KM","جزر القمر","Comoros","KMF","ف.ق",0,"Indian/Comoro"],["US","الولايات المتحدة","United States","USD","$",2,"America/New_York"]];
 const T={
-lockT:["🔒 قفل التطبيق","🔒 App lock"],lkOff:["القفل متوقف.","Lock is off."],lkOn:["القفل شغال. التطبيق بيطلب الرقم السري أول ما تفتحه.","Lock is on. The app asks for your PIN when opened."],
+lockT:["🔒 قفل التطبيق","🔒 App lock"],lkOff:["القفل متوقف.","Lock is off."],lkOn:["القفل شغال. التطبيق بيتقفل أول ما تفتحه.","Lock is on. The app locks when opened."],lkPinSt:["الطريقة: رقم سري.","Method: PIN."],lkBioSt:["الطريقة: بصمة / وش.","Method: fingerprint / Face ID."],lkBothSt:["الطريقة: رقم سري + بصمة / وش.","Method: PIN + fingerprint / Face ID."],lkEnPin:["🔢 تفعيل برقم سري","🔢 Lock with a PIN"],lkEnBio:["🫆 تفعيل بالبصمة / الوش","🫆 Lock with fingerprint / Face ID"],lkSetPin:["إضافة رقم سري","Add a PIN"],lkRmPin:["استخدم البصمة بس (إلغاء الرقم السري)","Use biometrics only (remove PIN)"],lkChoose:["اختار طريقة القفل:","Choose how to lock the app:"],lkBioWarn:["لو البصمة/الوش معملتش، الموبايل هيطلب باسورد الموبايل نفسه. ولو ده كمان مش متاح، الحل الوحيد زرار \"نسيت\" ومسح كل البيانات. خد نسخة احتياطية الأول.","If biometrics fail, your phone asks for its own passcode. If that is unavailable too, the only way back in is Forgot, which erases all data. Make a backup first."],lkBioFail2:["البصمة معملتش. جرب تاني، أو \"نسيت\" لمسح البيانات.","Biometric failed. Try again, or use Forgot to erase data."],
 lkEnable:["تفعيل القفل","Turn on lock"],lkDisable:["إيقاف القفل","Turn off lock"],lkChange:["تغيير الرقم السري","Change PIN"],
 lkBioOn:["تفعيل البصمة / الوش","Enable fingerprint / Face ID"],lkBioOff:["إيقاف البصمة / الوش","Disable fingerprint / Face ID"],lkBioStatus:["البصمة / الوش شغالة.","Biometric unlock is on."],
 lkNote:["الرقم السري بيتحفظ مشفّر على موبايلك بس ومبيتبعتش لأي مكان. لو نسيته، الحل الوحيد هو مسح كل بيانات التطبيق.","Your PIN is stored hashed on this phone only and is never sent anywhere. If you forget it, the only way back in is erasing all app data."],
@@ -343,17 +343,17 @@ const lkOK=!!(window.crypto&&crypto.subtle&&crypto.getRandomValues);
 const b64=a=>btoa(String.fromCharCode.apply(null,new Uint8Array(a)));
 const unb64=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
 async function lkHash(pin,salt){const km=await crypto.subtle.importKey("raw",new TextEncoder().encode(pin),"PBKDF2",false,["deriveBits"]);return b64(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:unb64(salt),iterations:150000},km,256))}
-async function lkCheck(pin){const c=lkGet();if(!c)return true;return (await lkHash(pin,c.s))===c.h}
+async function lkCheck(pin){const c=lkGet();if(!c)return true;if(!c.h)return false;return (await lkHash(pin,c.s))===c.h}
 let lkFails=0,lkUntil=0,lkHid=0;
 function lkWaitLeft(){return Math.max(0,Math.ceil((lkUntil-Date.now())/1000))}
-function lkShow(){document.documentElement.classList.add("locked");$("lkt").textContent=t("lkEnter");$("lku").textContent=t("lkUnlock");$("lkf").textContent=t("lkForgot");$("lkbi").textContent=t("lkBio");$("lke").textContent="";$("lkp").value="";const c=lkGet();$("lkbi").style.display=(c&&c.cred)?"block":"none"}
+function lkShow(){document.documentElement.classList.add("locked");$("lkt").textContent=t("lkEnter");$("lku").textContent=t("lkUnlock");$("lkf").textContent=t("lkForgot");$("lkbi").textContent=t("lkBio");$("lke").textContent="";$("lkp").value="";const c=lkGet();$("lkbi").style.display=(c&&c.cred)?"block":"none";const hp=!!(c&&c.h);$("lkp").style.display=$("lku").style.display=hp?"":"none";$("lkt").textContent=hp?t("lkEnter"):t("lkBio")}
 function lkOpen(){document.documentElement.classList.remove("locked");$("lkp").value="";lkFails=0}
-async function lkTry(){const w=lkWaitLeft();if(w){$("lke").textContent=t("lkWait")+w+t("lkSec");return}
+async function lkTry(){if(!(lkGet()||{}).h)return;const w=lkWaitLeft();if(w){$("lke").textContent=t("lkWait")+w+t("lkSec");return}
  const ok=await lkCheck($("lkp").value);if(ok){lkOpen();return}
  lkFails++;$("lkp").value="";if(lkFails>=5){lkUntil=Date.now()+30000;lkFails=0;$("lke").textContent=t("lkWait")+30+t("lkSec")}else $("lke").textContent=t("lkWrong")}
 async function lkBioGet(){const c=lkGet();if(!c||!c.cred)return false;
  try{const r=await navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rpId:location.hostname,allowCredentials:[{type:"public-key",id:unb64(c.cred),transports:["internal"]}],userVerification:"required",timeout:60000}});return !!r}catch(e){return false}}
-async function lkBioUnlock(){if(await lkBioGet())lkOpen();else $("lke").textContent=t("lkBioFail")}
+async function lkBioUnlock(){if(await lkBioGet())lkOpen();else $("lke").textContent=(lkGet()||{}).h?t("lkBioFail"):t("lkBioFail2")}
 async function lkBioAvail(){try{return !!(window.PublicKeyCredential&&PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable&&await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable())}catch(e){return false}}
 async function lkBioCreate(){try{const r=await navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:"Masarefy",id:location.hostname},user:{id:crypto.getRandomValues(new Uint8Array(16)),name:"masarefy",displayName:"Masarefy"},pubKeyCredParams:[{type:"public-key",alg:-7},{type:"public-key",alg:-257}],authenticatorSelection:{authenticatorAttachment:"platform",userVerification:"required",residentKey:"discouraged"},timeout:60000}});return b64(r.rawId)}catch(e){return null}}
 let lkMode="";
@@ -371,16 +371,23 @@ $("lmo").onclick=async()=>{const e=$("lme");e.textContent="";
  const a=$("lm1").value,b=$("lm2").value;if(a.length<4){e.textContent=t("lkShort");return}if(a!==b){e.textContent=t("lkMis");return}
  const salt=b64(crypto.getRandomValues(new Uint8Array(16))),old=lkGet();
  lkSet({s:salt,h:await lkHash(a,salt),cred:old?old.cred||null:null});$("lm").style.display="none";lkRender()};
-async function lkRender(){const c=lkGet(),b1=$("lkb1"),b2=$("lkb2"),b3=$("lkb3");
- if(!lkOK){$("lks").textContent=t("lkUns");b1.style.display=b2.style.display=b3.style.display="none";return}
- b1.style.display="";
- if(!c){$("lks").textContent=t("lkOff");b1.textContent=t("lkEnable");b1.onclick=()=>lkModal("on");b2.style.display=b3.style.display="none";return}
- $("lks").textContent=t("lkOn")+(c.cred?" "+t("lkBioStatus"):"");
- b1.textContent=t("lkDisable");b1.onclick=()=>lkModal("off");
- b2.style.display="";b2.textContent=t("lkChange");b2.onclick=()=>lkModal("chg");
- const av=await lkBioAvail();b3.style.display=(av||c.cred)?"":"none";b3.textContent=c.cred?t("lkBioOff"):t("lkBioOn");
- b3.onclick=async()=>{const cc=lkGet();if(cc.cred){cc.cred=null;lkSet(cc);lkRender();return}
-  const id=await lkBioCreate();if(!id){$("lks").textContent=t("lkNoBio");return}cc.cred=id;lkSet(cc);lkRender()}}
+async function lkRender(){const c=lkGet(),b1=$("lkb1"),b2=$("lkb2"),b3=$("lkb3"),b4=$("lkb4");
+ if(!lkOK){$("lks").textContent=t("lkUns");b1.style.display=b2.style.display=b3.style.display=b4.style.display="none";return}
+ const av=await lkBioAvail();b4.style.display="none";
+ const enBio=async()=>{if(!confirm(t("lkBioWarn")))return;const id=await lkBioCreate();if(!id){$("lks").textContent=t("lkNoBio");return}const cc=lkGet()||{s:null,h:null};cc.cred=id;lkSet(cc);lkRender()};
+ if(!c){$("lks").textContent=t("lkOff")+" "+t("lkChoose");
+  b1.style.display="";b1.textContent=t("lkEnPin");b1.onclick=()=>lkModal("on");
+  b2.style.display=av?"":"none";b2.textContent=t("lkEnBio");b2.onclick=enBio;b3.style.display="none";return}
+ const hp=!!c.h,hb=!!c.cred;
+ $("lks").textContent=t("lkOn")+" "+(hp&&hb?t("lkBothSt"):hp?t("lkPinSt"):t("lkBioSt"));
+ b1.style.display="";b1.textContent=t("lkDisable");
+ b1.onclick=async()=>{if(hp)lkModal("off");else if(await lkBioGet()){lkSet(null);lkRender()}};
+ b2.style.display="";b2.textContent=hp?t("lkChange"):t("lkSetPin");b2.onclick=()=>lkModal(hp?"chg":"on");
+ b3.style.display=(hb||av)?"":"none";
+ if(hb&&!hp)b3.style.display="none";
+ b3.textContent=hb?t("lkBioOff"):t("lkBioOn");
+ b3.onclick=async()=>{const cc=lkGet();if(cc.cred){cc.cred=null;lkSet(cc);lkRender();return}await enBio()};
+ if(hp&&hb){b4.style.display="";b4.textContent=t("lkRmPin");b4.onclick=async()=>{if(await lkBioGet()){const cc=lkGet();cc.s=null;cc.h=null;lkSet(cc);lkRender()}}}}
 $("lku").onclick=lkTry;$("lkp").onkeydown=e=>{if(e.key==="Enter")lkTry()};$("lkbi").onclick=lkBioUnlock;
 $("lkf").onclick=()=>{if(confirm(t("lkForgotMsg"))&&confirm(t("lkForgotMsg"))){localStorage.removeItem(K);localStorage.removeItem(LK);location.reload()}};
 document.addEventListener("visibilitychange",()=>{if(document.hidden)lkHid=Date.now();else if(lkGet()&&lkHid&&Date.now()-lkHid>30000&&!document.documentElement.classList.contains("locked")){lkShow();setTimeout(lkBioUnlock,300)}});
