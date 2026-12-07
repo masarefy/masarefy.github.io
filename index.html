@@ -75,7 +75,7 @@ input,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px
 @media print{body.printing>*:not(#pr){display:none!important}body.printing #pr{display:block!important}}
 #pr{display:none;padding:12px;color:#000;background:#fff}#pr table{border-collapse:collapse;width:100%;font-size:12px;margin-bottom:14px}#pr td,#pr th{border:1px solid #888;padding:4px 6px;text-align:start}#pr th{background:#e2e8f0}
 .ymr{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #e2e8f0;font-size:14px}
-.cp{text-align:center;font-size:12px;color:#94a3b8;margin:18px 0 6px;letter-spacing:.2px}</style>
+.cp{text-align:center;font-size:12px;color:#94a3b8;margin:10px 0 90px;letter-spacing:.2px}</style>
 </head>
 <body>
 <header><select id="cc" aria-label="country"></select><button id="lg"></button><h1 data-i="title"></h1>
@@ -101,7 +101,8 @@ input,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px
 <input type="file" id="file" accept=".json,application/json" hidden>
 <p class="note" data-i="bkNote"></p></div>
 <button id="sh" style="width:100%;margin:4px 0 8px;padding:13px;border-radius:12px;border:1px solid #99f6e4;background:#f0fdfa;color:#0f766e;font-family:inherit;font-size:15px;font-weight:700"></button>
-<button id="rz" style="width:100%;margin:0 0 90px;padding:13px;border-radius:12px;border:1px solid #fca5a5;background:#fff;color:#b91c1c;font-family:inherit;font-size:15px;font-weight:700"></button>
+<button id="rz" style="width:100%;margin:0 0 4px;padding:13px;border-radius:12px;border:1px solid #fca5a5;background:#fff;color:#b91c1c;font-family:inherit;font-size:15px;font-weight:700"></button>
+<div class="cp" dir="rtl">جميع الحقوق محفوظة M.Abbas</div>
 </main>
 <button class="fab" id="add" data-i="add"></button>
 
@@ -119,7 +120,6 @@ input,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px
 <div class="btns"><button class="s" id="cx" data-i="cancel"></button><button class="p" id="sv2" data-i="save"></button></div>
 </div></div>
 
-<div class="cp" dir="rtl">جميع الحقوق محفوظة M.A</div>
 <script>
 const CC=[["EG","مصر","Egypt","EGP","ج.م",2,"Africa/Cairo"],["KW","الكويت","Kuwait","KWD","د.ك",3,"Asia/Kuwait"],["SA","السعودية","Saudi Arabia","SAR","ر.س",2,"Asia/Riyadh"],["AE","الإمارات","United Arab Emirates","AED","د.إ",2,"Asia/Dubai"],["QA","قطر","Qatar","QAR","ر.ق",2,"Asia/Qatar"],["BH","البحرين","Bahrain","BHD","د.ب",3,"Asia/Bahrain"],["OM","عُمان","Oman","OMR","ر.ع",3,"Asia/Muscat"],["IQ","العراق","Iraq","IQD","د.ع",3,"Asia/Baghdad"],["JO","الأردن","Jordan","JOD","د.أ",3,"Asia/Amman"],["LB","لبنان","Lebanon","LBP","ل.ل",2,"Asia/Beirut"],["SY","سوريا","Syria","SYP","ل.س",2,"Asia/Damascus"],["YE","اليمن","Yemen","YER","ر.ي",2,"Asia/Aden"],["PS","فلسطين","Palestine","USD","$",2,"Asia/Gaza"],["LY","ليبيا","Libya","LYD","د.ل",3,"Africa/Tripoli"],["TN","تونس","Tunisia","TND","د.ت",3,"Africa/Tunis"],["DZ","الجزائر","Algeria","DZD","د.ج",2,"Africa/Algiers"],["MA","المغرب","Morocco","MAD","د.م",2,"Africa/Casablanca"],["SD","السودان","Sudan","SDG","ج.س",2,"Africa/Khartoum"],["MR","موريتانيا","Mauritania","MRU","أ.م",2,"Africa/Nouakchott"],["SO","الصومال","Somalia","SOS","ش.ص",2,"Africa/Mogadishu"],["DJ","جيبوتي","Djibouti","DJF","ف.ج",0,"Africa/Djibouti"],["KM","جزر القمر","Comoros","KMF","ف.ق",0,"Indian/Comoro"],["US","الولايات المتحدة","United States","USD","$",2,"America/New_York"]];
 const T={
@@ -262,7 +262,7 @@ function applyLang(){const en=L_();
  const c=ctry(),d=c[5];$("amt").step=d?"0."+"0".repeat(d-1)+"1":"1";$("amt").placeholder=d?"0."+"0".repeat(d):"0";
  $("al").textContent=(en?"Amount (":"المبلغ (")+cs()+")";
  $("ccn").textContent=en?`Currency: ${c[3]} · ${d} decimals · Time zone: ${c[6]}`:`العملة: ${c[4]} (${c[3]}) · ${d} خانات عشرية · التوقيت: ${c[6]}`;
- fillCountries();fillCur();fillCats();render();tick();$("ex").textContent=en?"📤 Export":"📤 تصدير";$("sh").textContent=en?"🔗 Share the app":"🔗 مشاركة الأب";$("rz").textContent=en?"🗑️ Reset all data":"🗑️ تصفير كل البيانات"}
+ fillCountries();fillCur();fillCats();render();tick();$("ex").textContent=en?"📤 Export":"📤 تصدير";$("sh").textContent=en?"🔗 Share the app":"🔗 مشاركة الأب";$("rz").textContent=en?"🗑️ Delete all data":"🗑️ حذف كل البيانات"}
 $("lg").onclick=()=>{D.set.lang=L_()?"ar":"en";save();applyLang()};
 $("cc").onchange=e=>{const n=eff(CC.find(c=>c[0]===e.target.value)),o=ctry();
  if(n[3]!==o[3]&&hasData()){const msg=L_()?`Currency will change from ${o[3]} to ${n[3]}.\nYour saved amounts are NOT converted: they keep the same numbers and just show ${n[3]}.\nContinue?`:`العملة هتتغير من ${o[4]} إلى ${n[4]}.\nالأرقام المسجلة مش هتتحول: هتفضل نفس الأرقام وتظهر بالعملة الجديدة.\nتكمل؟`;
