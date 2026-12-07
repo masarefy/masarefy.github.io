@@ -84,7 +84,7 @@ input,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px
 <div><small data-i="mexp"></small><b class="out" id="exp">0</b></div>
 <div><small data-i="msav"></small><b id="sav" style="color:#b45309">0</b></div></div></div>
 <div class="two"><div class="card bal" id="svc" role="button" tabindex="0" style="background:#fffbeb;cursor:pointer"><small data-i="stot"></small><div class="big" id="stotv" style="color:#b45309;font-size:22px">0</div><small class="cs"></small></div>
-<div class="card bal" id="gc"><small data-i="goalT"></small><div class="big" id="gp" style="color:#0f766e;font-size:30px">—</div><div class="bar" style="margin:6px 0"><i id="gb" style="width:0"></i></div><div style="font-size:12px;color:#475569"><span id="gt"></span></div><button class="link" id="sg" data-i="goalEdit" style="font-size:13px"></button></div>
+<div class="card bal" id="gc"><small data-i="goalT"></small><div class="big" id="gp" style="color:#b91c1c;font-size:30px">0%</div><div class="bar" style="margin:6px 0"><i id="gb" style="width:0"></i></div><div style="font-size:12px;color:#475569"><span id="gt"></span></div><button class="link" id="sg" data-i="goalEdit" style="font-size:13px"></button></div>
 </div>
 <div class="card"><h2 data-i="catsT"></h2><div id="cats"></div></div>
 <div class="card"><h2 data-i="txT"></h2><div id="list"></div></div>
@@ -189,7 +189,7 @@ function render(){
  if(G>0){const p=Math.max(0,Math.round(gs/G*100)),w=Math.min(100,p),rtl=!L_(),gb=$("gb");$("gp").textContent=p+"%";$("gp").style.color="hsl("+Math.round(Math.min(100,p)*1.2)+",70%,36%)";
   gb.style.width=w+"%";gb.style.background="linear-gradient("+(rtl?"270deg":"90deg")+",#ef4444,#f59e0b,#eab308,#22c55e)";gb.style.backgroundSize=(w>0?10000/w:100)+"% 100%";gb.style.backgroundPosition=rtl?"100% 0":"0 0";gb.style.backgroundRepeat="no-repeat";
   $("gt").textContent=(L_()?"Saved "+f(Math.max(gs,0))+" of "+f(G)+" "+cs():"حوشت "+f(Math.max(gs,0))+" من "+f(G)+" "+cs())+(gs>=G?(L_()?" 🎉 Goal reached":" 🎉 حققت الهدف"):"")}
- else{$("gp").textContent="—";$("gp").style.color="#64748b";$("gb").style.width="0";$("gt").textContent=L_()?"No goal set yet":"لسه ما حطيتش هدف"}
+ else{$("gp").textContent="0%";$("gp").style.color="hsl(0,70%,36%)";$("gb").style.width="0";$("gt").textContent=L_()?"No goal set yet":"لسه ما حطيتش هدف"}
  const by={};m.filter(x=>x.t==="e").forEach(x=>by[x.c]=(by[x.c]||0)+x.a);
  const ents=Object.entries(by).sort((a,b)=>b[1]-a[1]);
  $("cats").innerHTML=ents.length?ents.map(([c,v])=>`<div class="cat"><div class="t"><span>${ico("e",c)} ${tc(c)}</span><b>${f(v)}</b></div><div class="bar"><i style="width:${v/exp*100}%"></i></div></div>`).join(""):`<div class="empty">${L_()?"No expenses this month":"مفيش مصروفات الشهر ده"}</div>`;
