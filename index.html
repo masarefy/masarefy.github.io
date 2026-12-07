@@ -98,6 +98,7 @@ input,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px
 <div class="tools" style="margin-top:12px"><button id="bk" data-i="backup"></button><button id="rs" data-i="restore"></button><button id="ob" data-i="opening"></button><button id="ex"></button></div>
 <input type="file" id="file" accept=".json,application/json" hidden>
 <p class="note" data-i="bkNote"></p></div>
+<button id="rz" style="width:100%;margin:4px 0 90px;padding:13px;border-radius:12px;border:1px solid #fca5a5;background:#fff;color:#b91c1c;font-family:inherit;font-size:15px;font-weight:700"></button>
 </main>
 <button class="fab" id="add" data-i="add"></button>
 
@@ -229,6 +230,10 @@ function yearRender(){const A=L_(),y=cur.getFullYear(),Y=yearData(y),by={};
  $("ym").innerHTML=(ents.length?ents.map(([c,v])=>`<div class="cat"><div class="t"><span>${ico("e",c)} ${tc(c)}</span><b>${f(v)}</b></div><div class="bar"><i style="width:${v/Y.te*100}%"></i></div></div>`).join(""):`<div class="empty">${A?"No expenses this year":"مفيش مصروفات السنة دي"}</div>`);
  $("yh2").textContent=yopen?(A?"▲ Hide details":"▲ إخفاء التفاصيل"):(A?"▼ Tap to see where it was spent":"▼ دوس عشان تشوف اتصرف فين")}
 $("yc").onclick=()=>{yopen=!yopen;yearRender()};
+$("rz").onclick=()=>{const A=L_();
+ if(!confirm(A?"Reset ALL data? This deletes every entry, savings, goal, opening balance and monthly repeat. It cannot be undone (save a backup first if unsure).":"متأكد؟ هتتمسح كل البيانات: كل العمليات والتحويش والهدف والرصيد الافتتاحي والعمليات الشهرية، ومش هينفع ترجعها (احفظ نسخة احتياطية الأول لو مش متأكد)."))return;
+ if(!confirm(A?"Last check: delete everything now?":"تأكيد أخير: تمسح كل حاجة دلوقتي؟"))return;
+ D.tx=[];D.goal=0;D.open=0;D.rec=[];delete D.gh;yopen=false;save();applyLang()};
 $("ex").onclick=()=>{const A=L_();$("et").textContent=(A?"Export year ":"تصدير سنة ")+cur.getFullYear();$("en").textContent=A?"Choose the file type. It includes monthly totals and all entries for this year.":"اختار نوع الملف. فيه إجمالي كل شهر وكل عمليات السنة دي.";$("xx").textContent=A?"📊 Excel":"📊 إكسل (Excel)";$("xp").textContent=A?"📄 PDF":"📄 بي دي إف (PDF)";$("xc").textContent=A?"Cancel":"إلغاء";$("em").classList.add("on")};
 $("xc").onclick=()=>$("em").classList.remove("on");
 $("xx").onclick=()=>{const y=cur.getFullYear(),A=L_(),html='<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="utf-8"></head><body dir="'+(A?"ltr":"rtl")+'">'+reportHTML(y)+"</body></html>";
@@ -244,7 +249,7 @@ function applyLang(){const en=L_();
  const c=ctry(),d=c[5];$("amt").step=d?"0."+"0".repeat(d-1)+"1":"1";$("amt").placeholder=d?"0."+"0".repeat(d):"0";
  $("al").textContent=(en?"Amount (":"المبلغ (")+cs()+")";
  $("ccn").textContent=en?`Currency: ${c[3]} · ${d} decimals · Time zone: ${c[6]}`:`العملة: ${c[4]} (${c[3]}) · ${d} خانات عشرية · التوقيت: ${c[6]}`;
- fillCountries();fillCats();render();tick();$("ex").textContent=en?"📤 Export":"📤 تصدير"}
+ fillCountries();fillCats();render();tick();$("ex").textContent=en?"📤 Export":"📤 تصدير";$("rz").textContent=en?"🗑️ Reset all data":"🗑️ تصفير كل البيانات"}
 $("lg").onclick=()=>{D.set.lang=L_()?"ar":"en";save();applyLang()};
 $("cc").onchange=e=>{const n=CC.find(c=>c[0]===e.target.value),o=ctry();
  if(n[3]!==o[3]&&D.tx.length+D.open>0){const msg=L_()?`Currency will change from ${o[3]} to ${n[3]}.\nYour saved amounts are NOT converted: they keep the same numbers and just show ${n[3]}.\nContinue?`:`العملة هتتغير من ${o[4]} إلى ${n[4]}.\nالأرقام المسجلة مش هتتحول: هتفضل نفس الأرقام وتظهر بالعملة الجديدة.\nتكمل؟`;
