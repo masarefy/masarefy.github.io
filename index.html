@@ -158,6 +158,7 @@ D.rec=D.rec||[];D.set=D.set||(stored?{cc:"KW",lang:"ar"}:detect());
 if(!stored)localStorage.setItem(K,JSON.stringify(D));
 const $=id=>document.getElementById(id);
 const save=()=>localStorage.setItem(K,JSON.stringify(D));
+const hasData=()=>D.tx.length>0||(D.open||0)!==0||(D.goal||0)>0||(D.rec||[]).length>0;
 const base=()=>CC.find(c=>c[0]===D.set.cc)||CC.find(c=>c[0]==="KW");
 const eff=c=>D.set.usd&&c[3]!=="USD"?[c[0],c[1],c[2],"USD","$",2,c[6]]:c;
 const ctry=()=>eff(base());
@@ -263,11 +264,11 @@ function applyLang(){const en=L_();
  fillCountries();fillCur();fillCats();render();tick();$("ex").textContent=en?"📤 Export":"📤 تصدير";$("sh").textContent=en?"🔗 Share the app":"🔗 مشاركة الأب";$("rz").textContent=en?"🗑️ Reset all data":"🗑️ تصفير كل البيانات"}
 $("lg").onclick=()=>{D.set.lang=L_()?"ar":"en";save();applyLang()};
 $("cc").onchange=e=>{const n=eff(CC.find(c=>c[0]===e.target.value)),o=ctry();
- if(n[3]!==o[3]&&D.tx.length+D.open>0){const msg=L_()?`Currency will change from ${o[3]} to ${n[3]}.\nYour saved amounts are NOT converted: they keep the same numbers and just show ${n[3]}.\nContinue?`:`العملة هتتغير من ${o[4]} إلى ${n[4]}.\nالأرقام المسجلة مش هتتحول: هتفضل نفس الأرقام وتظهر بالعملة الجديدة.\nتكمل؟`;
+ if(n[3]!==o[3]&&hasData()){const msg=L_()?`Currency will change from ${o[3]} to ${n[3]}.\nYour saved amounts are NOT converted: they keep the same numbers and just show ${n[3]}.\nContinue?`:`العملة هتتغير من ${o[4]} إلى ${n[4]}.\nالأرقام المسجلة مش هتتحول: هتفضل نفس الأرقام وتظهر بالعملة الجديدة.\nتكمل؟`;
   if(!confirm(msg)){fillCountries();return}}
  D.set.cc=n[0];save();applyLang()};
 $("cur").onchange=e=>{const want=e.target.value==="usd",o=ctry();if(want===!!D.set.usd)return;const n=want?["","","","USD","$"]:base();
- if(n[3]!==o[3]&&D.tx.length+D.open>0){const msg=L_()?`Currency will change from ${o[3]} to ${n[3]}.\nYour saved amounts are NOT converted: they keep the same numbers and just show ${n[3]}.\nContinue?`:`العملة هتتغير من ${o[4]} إلى ${n[4]}.\nالأرقام المسجلة مش هتتحول: هتفضل نفس الأرقام وتظهر بالعملة الجديدة.\nتكمل؟`;if(!confirm(msg)){fillCur();return}}
+ if(n[3]!==o[3]&&hasData()){const msg=L_()?`Currency will change from ${o[3]} to ${n[3]}.\nYour saved amounts are NOT converted: they keep the same numbers and just show ${n[3]}.\nContinue?`:`العملة هتتغير من ${o[4]} إلى ${n[4]}.\nالأرقام المسجلة مش هتتحول: هتفضل نفس الأرقام وتظهر بالعملة الجديدة.\nتكمل؟`;if(!confirm(msg)){fillCur();return}}
  D.set.usd=want;save();applyLang()};
 $("add").onclick=()=>{setType("e");$("amt").value="";$("note").value="";$("dt").value=today();$("rp").checked=false;$("md").classList.add("on");setTimeout(()=>$("amt").focus(),100)};
 $("cx").onclick=()=>$("md").classList.remove("on");
