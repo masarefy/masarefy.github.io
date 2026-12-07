@@ -9,8 +9,10 @@
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:#f1f5f4;color:#0f172a;padding-bottom:90px}
-header{background:#0f766e;color:#fff;padding:14px 16px 70px;text-align:center;position:relative}
+header{background:#0f766e;color:#fff;padding:52px 16px 70px;text-align:center;position:relative}
 header h1{margin:0;font-size:20px}
+#cc{position:absolute;top:12px;inset-inline-start:12px;width:132px;max-width:38%;background:rgba(255,255,255,.2);color:#fff;border:0;border-radius:10px;padding:6px 8px;font-size:13px;font-weight:700;font-family:inherit;text-overflow:ellipsis;appearance:auto}
+#cc option{color:#0f172a;background:#fff}
 #lg{position:absolute;top:12px;inset-inline-end:12px;background:rgba(255,255,255,.2);color:#fff;border:0;border-radius:10px;padding:6px 12px;font-size:14px;font-weight:700;font-family:inherit}
 .month{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:8px}
 .month>button{background:rgba(255,255,255,.2);color:#fff;border:0;border-radius:50%;width:34px;height:34px;font-size:18px}
@@ -69,7 +71,7 @@ input,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px
 </style>
 </head>
 <body>
-<header><button id="lg"></button><h1 data-i="title"></h1>
+<header><select id="cc" aria-label="country"></select><button id="lg"></button><h1 data-i="title"></h1>
 <div class="month"><button id="pv"></button><span class="mp"><button id="mnb"></button><button id="yrb"></button></span><button id="nx"></button></div>
 <div class="clk"><span id="dn"></span><span id="ck"></span></div></header>
 <main>
@@ -85,7 +87,6 @@ input,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px
 <div class="card"><h2 data-i="txT"></h2><div id="list"></div></div>
 <div class="card"><h2 data-i="recT"></h2><div id="rec"></div><p class="note" data-i="recHint"></p></div>
 <div class="card"><h2 data-i="setT"></h2>
-<label data-i="country"></label><select id="cc"></select>
 <p class="note" id="ccn"></p>
 <div class="tools" style="margin-top:12px"><button id="bk" data-i="backup"></button><button id="rs" data-i="restore"></button><button id="ob" data-i="opening"></button></div>
 <input type="file" id="file" accept=".json,application/json" hidden>
@@ -105,7 +106,7 @@ input,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px
 </div></div>
 
 <script>
-const CC=[["KW","الكويت","Kuwait","KWD","د.ك",3,"Asia/Kuwait"],["EG","مصر","Egypt","EGP","ج.م",2,"Africa/Cairo"],["SA","السعودية","Saudi Arabia","SAR","ر.س",2,"Asia/Riyadh"],["AE","الإمارات","United Arab Emirates","AED","د.إ",2,"Asia/Dubai"],["QA","قطر","Qatar","QAR","ر.ق",2,"Asia/Qatar"],["BH","البحرين","Bahrain","BHD","د.ب",3,"Asia/Bahrain"],["OM","عُمان","Oman","OMR","ر.ع",3,"Asia/Muscat"],["IQ","العراق","Iraq","IQD","د.ع",0,"Asia/Baghdad"],["JO","الأردن","Jordan","JOD","د.أ",3,"Asia/Amman"],["LB","لبنان","Lebanon","LBP","ل.ل",0,"Asia/Beirut"],["SY","سوريا","Syria","SYP","ل.س",0,"Asia/Damascus"],["YE","اليمن","Yemen","YER","ر.ي",0,"Asia/Aden"],["PS","فلسطين","Palestine","ILS","₪",2,"Asia/Gaza"],["LY","ليبيا","Libya","LYD","د.ل",3,"Africa/Tripoli"],["TN","تونس","Tunisia","TND","د.ت",3,"Africa/Tunis"],["DZ","الجزائر","Algeria","DZD","د.ج",2,"Africa/Algiers"],["MA","المغرب","Morocco","MAD","د.م",2,"Africa/Casablanca"],["SD","السودان","Sudan","SDG","ج.س",2,"Africa/Khartoum"],["MR","موريتانيا","Mauritania","MRU","أ.م",2,"Africa/Nouakchott"],["SO","الصومال","Somalia","SOS","ش.ص",2,"Africa/Mogadishu"],["DJ","جيبوتي","Djibouti","DJF","ف.ج",0,"Africa/Djibouti"],["KM","جزر القمر","Comoros","KMF","ف.ق",0,"Indian/Comoro"],["US","الولايات المتحدة","United States","USD","$",2,"America/New_York"]];
+const CC=[["KW","الكويت","Kuwait","KWD","د.ك",3,"Asia/Kuwait"],["EG","مصر","Egypt","EGP","ج.م",2,"Africa/Cairo"],["SA","السعودية","Saudi Arabia","SAR","ر.س",2,"Asia/Riyadh"],["AE","الإمارات","United Arab Emirates","AED","د.إ",2,"Asia/Dubai"],["QA","قطر","Qatar","QAR","ر.ق",2,"Asia/Qatar"],["BH","البحرين","Bahrain","BHD","د.ب",3,"Asia/Bahrain"],["OM","عُمان","Oman","OMR","ر.ع",3,"Asia/Muscat"],["IQ","العراق","Iraq","IQD","د.ع",0,"Asia/Baghdad"],["JO","الأردن","Jordan","JOD","د.أ",3,"Asia/Amman"],["LB","لبنان","Lebanon","LBP","ل.ل",0,"Asia/Beirut"],["SY","سوريا","Syria","SYP","ل.س",0,"Asia/Damascus"],["YE","اليمن","Yemen","YER","ر.ي",0,"Asia/Aden"],["PS","فلسطين","Palestine","USD","$",2,"Asia/Gaza"],["LY","ليبيا","Libya","LYD","د.ل",3,"Africa/Tripoli"],["TN","تونس","Tunisia","TND","د.ت",3,"Africa/Tunis"],["DZ","الجزائر","Algeria","DZD","د.ج",2,"Africa/Algiers"],["MA","المغرب","Morocco","MAD","د.م",2,"Africa/Casablanca"],["SD","السودان","Sudan","SDG","ج.س",2,"Africa/Khartoum"],["MR","موريتانيا","Mauritania","MRU","أ.م",2,"Africa/Nouakchott"],["SO","الصومال","Somalia","SOS","ش.ص",2,"Africa/Mogadishu"],["DJ","جيبوتي","Djibouti","DJF","ف.ج",0,"Africa/Djibouti"],["KM","جزر القمر","Comoros","KMF","ف.ق",0,"Indian/Comoro"],["US","الولايات المتحدة","United States","USD","$",2,"America/New_York"]];
 const T={
 title:["💰 مصاريفي","💰 My Expenses"],bal:["المتاح معاك (بعد التحويش)","Available (after savings)"],stot:["🏦 رصيد التحويش (كل الشهور)","🏦 Savings balance (all months)"],
 minc:["دخل الشهر","Income this month"],mexp:["مصروف الشهر","Spent this month"],msav:["حوشت الشهر","Saved this month"],
@@ -179,7 +180,7 @@ function render(){
 }
 function fillCats(){$("cat").innerHTML=CL(type).map(x=>`<option value="${x[1]}">${x[0]} ${tc(x[1])}</option>`).join("")}
 function setType(ty){type=ty;["e","i","s","w"].forEach(k=>$("t"+k).className=k+(ty===k?" on":""));fillCats();const h=ty==="s"||ty==="w";$("cat").style.display=h?"none":"";$("cl").style.display=h?"none":""}
-function fillCountries(){$("cc").innerHTML=CC.map(c=>`<option value="${c[0]}"${c[0]===D.set.cc?" selected":""}>${L_()?c[2]:c[1]} (${L_()?c[3]:c[4]})</option>`).join("")}
+function fillCountries(){$("cc").innerHTML=CC.map(c=>`<option value="${c[0]}"${c[0]===D.set.cc?" selected":""}>${L_()?c[2]:c[1]}</option>`).join("")}
 function applyLang(){const en=L_();
  document.documentElement.lang=en?"en":"ar";document.documentElement.dir=en?"ltr":"rtl";
  document.title=en?"My Expenses":"مصاريفي";
