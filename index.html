@@ -127,8 +127,21 @@ const CL=t=>t==="e"?CE:t==="i"?CI:t==="s"?CS:CW;
 const MNA=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
 const MNE=["January","February","March","April","May","June","July","August","September","October","November","December"];
 const K="masarefy.v1";
-let D=JSON.parse(localStorage.getItem(K)||"null")||{tx:[],goal:0,open:0};
-D.rec=D.rec||[];D.set=D.set||{cc:"KW",lang:"ar"};
+function detect(){try{const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"",ls=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""]);
+const off=z=>{try{const p=new Intl.DateTimeFormat("en-US",{timeZone:z,timeZoneName:"longOffset"}).formatToParts(new Date()).find(x=>x.type==="timeZoneName");return p?p.value:""}catch(e){return""}};
+const dv=off(tz);let cand=CC.filter(c=>c[6]===tz||(dv&&/^(Asia|Africa|Indian)\//.test(tz)&&off(c[6])===dv&&c[0]!=="US"));
+let reg="";for(const l of ls){const m=/[-_]([A-Za-z]{2})$/.exec(l);if(m&&CC.some(c=>c[0]===m[1].toUpperCase())){reg=m[1].toUpperCase();break}}
+let cc="";
+if(tz.indexOf("America/")===0||tz.indexOf("US/")===0||tz.indexOf("Pacific/Honolulu")===0)cc="US";
+else if(reg&&(reg==="US"?false:cand.some(c=>c[0]===reg)))cc=reg;
+else if(tz==="Asia/Hebron"||tz==="Asia/Gaza")cc="PS";
+else{const ex=CC.find(c=>c[6]===tz&&!["KW","SA","YE"].includes(c[0]));if(ex)cc=ex[0];else if(cand.length===1)cc=cand[0][0];else if(cand.some(c=>c[0]==="KW"))cc="KW";else if(reg)cc=reg}
+if(!cc)cc="KW";
+const l0=(ls[0]||"").toLowerCase();return{cc:cc,lang:l0.indexOf("ar")===0?"ar":"en"}}catch(e){return{cc:"KW",lang:"ar"}}}
+const stored=localStorage.getItem(K);
+let D=JSON.parse(stored||"null")||{tx:[],goal:0,open:0};
+D.rec=D.rec||[];D.set=D.set||(stored?{cc:"KW",lang:"ar"}:detect());
+if(!stored)localStorage.setItem(K,JSON.stringify(D));
 const $=id=>document.getElementById(id);
 const save=()=>localStorage.setItem(K,JSON.stringify(D));
 const ctry=()=>CC.find(c=>c[0]===D.set.cc)||CC[0];
