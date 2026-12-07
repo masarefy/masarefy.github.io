@@ -71,6 +71,9 @@ input,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px
 .pk{display:block;width:100%;text-align:start;padding:14px;margin:0 0 6px;border-radius:12px;border:1px solid #e2e8f0;background:#fff;font-size:17px;font-family:inherit}
 .pk.on{background:#0f766e;color:#fff;border-color:#0f766e;font-weight:700}
 .note{font-size:12px;color:#64748b;margin:10px 0 0}
+@media print{body.printing>*:not(#pr){display:none!important}body.printing #pr{display:block!important}}
+#pr{display:none;padding:12px;color:#000;background:#fff}#pr table{border-collapse:collapse;width:100%;font-size:12px;margin-bottom:14px}#pr td,#pr th{border:1px solid #888;padding:4px 6px;text-align:start}#pr th{background:#e2e8f0}
+.ymr{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #e2e8f0;font-size:14px}
 </style>
 </head>
 <body>
@@ -88,16 +91,19 @@ input,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px
 </div>
 <div class="card"><h2 data-i="catsT"></h2><div id="cats"></div></div>
 <div class="card"><h2 data-i="txT"></h2><div id="list"></div></div>
+<div class="card"><h2 id="yh"></h2><div class="big out" id="yt" style="font-size:24px;font-weight:800;margin:4px 0 8px"></div><div id="ym"></div></div>
 <div class="card"><h2 data-i="recT"></h2><div id="rec"></div><p class="note" data-i="recHint"></p></div>
 <div class="card"><h2 data-i="setT"></h2>
 <p class="note" id="ccn"></p>
-<div class="tools" style="margin-top:12px"><button id="bk" data-i="backup"></button><button id="rs" data-i="restore"></button><button id="ob" data-i="opening"></button></div>
+<div class="tools" style="margin-top:12px"><button id="bk" data-i="backup"></button><button id="rs" data-i="restore"></button><button id="ob" data-i="opening"></button><button id="ex"></button></div>
 <input type="file" id="file" accept=".json,application/json" hidden>
 <p class="note" data-i="bkNote"></p></div>
 </main>
 <button class="fab" id="add" data-i="add"></button>
 
 <div class="modal" id="sm"><div class="sheet"><h2 id="st"></h2><div id="sl"></div><div class="btns"><button class="s" id="sx"></button></div></div></div>
+<div class="modal" id="em"><div class="sheet"><h2 id="et"></h2><p class="note" id="en"></p><div class="btns" style="flex-direction:column"><button class="p" id="xx"></button><button class="p" id="xp"></button><button class="s" id="xc"></button></div></div></div>
+<div id="pr"></div>
 <div class="modal" id="pm"><div class="sheet"><h2 id="pt"></h2><div id="pl"></div><div class="btns"><button class="s" id="px" data-i="close"></button></div></div></div>
 <div class="modal" id="md"><div class="sheet">
 <div class="seg"><button class="e on" id="te" data-i="te"></button><button class="i" id="ti" data-i="ti"></button><button class="s" id="ts" data-i="ts"></button><button class="w" id="tw" data-i="tw"></button></div>
@@ -190,6 +196,7 @@ function render(){
   gb.style.width=w+"%";gb.style.background="linear-gradient("+(rtl?"270deg":"90deg")+",#ef4444,#f59e0b,#eab308,#22c55e)";gb.style.backgroundSize=(w>0?10000/w:100)+"% 100%";gb.style.backgroundPosition=rtl?"100% 0":"0 0";gb.style.backgroundRepeat="no-repeat";
   $("gt").textContent=(L_()?"Saved "+f(Math.max(gs,0))+" of "+f(G)+" "+cs():"حوشت "+f(Math.max(gs,0))+" من "+f(G)+" "+cs())+(gs>=G?(L_()?" 🎉 Goal reached":" 🎉 حققت الهدف"):"")}
  else{$("gp").textContent="0%";$("gp").style.color="hsl(0,70%,36%)";$("gb").style.width="0";$("gt").textContent=L_()?"No goal set yet":"لسه ما حطيتش هدف"}
+ yearRender();
  const by={};m.filter(x=>x.t==="e").forEach(x=>by[x.c]=(by[x.c]||0)+x.a);
  const ents=Object.entries(by).sort((a,b)=>b[1]-a[1]);
  $("cats").innerHTML=ents.length?ents.map(([c,v])=>`<div class="cat"><div class="t"><span>${ico("e",c)} ${tc(c)}</span><b>${f(v)}</b></div><div class="bar"><i style="width:${v/exp*100}%"></i></div></div>`).join(""):`<div class="empty">${L_()?"No expenses this month":"مفيش مصروفات الشهر ده"}</div>`;
@@ -201,6 +208,27 @@ function render(){
 function fillCats(){$("cat").innerHTML=CL(type).map(x=>`<option value="${x[1]}">${x[0]} ${tc(x[1])}</option>`).join("")}
 function setType(ty){type=ty;["e","i","s","w"].forEach(k=>$("t"+k).className=k+(ty===k?" on":""));fillCats();const h=ty==="s"||ty==="w";$("cat").style.display=h?"none":"";$("cl").style.display=h?"none":""}
 function fillCountries(){$("cc").innerHTML=CC.map(c=>`<option value="${c[0]}"${c[0]===D.set.cc?" selected":""}>${L_()?c[2]:c[1]}</option>`).join("")}
+
+function yearData(y){const A=L_(),M=MN(),ys=String(y),tx=D.tx.filter(x=>x.d.slice(0,4)===ys);
+ const mon=M.map((n,i)=>{const k=ys+"-"+pad(i+1),m=tx.filter(x=>key(x.d)===k),sm=ty=>m.filter(x=>x.t===ty).reduce((a,x)=>a+x.a,0);return{n:n,i:sm("i"),e:sm("e"),s:sm("s")-sm("w")}});
+ return{tx:tx,mon:mon,ti:mon.reduce((a,m)=>a+m.i,0),te:mon.reduce((a,m)=>a+m.e,0),ts:mon.reduce((a,m)=>a+m.s,0)}}
+function reportHTML(y){const A=L_(),Y=yearData(y),c=cs(),h=(x)=>"<th>"+x+"</th>",d=x=>"<td>"+x+"</td>";
+ const tn={e:A?"Expense":"مصروف",i:A?"Income":"دخل",s:A?"Saving":"تحويش",w:A?"Withdrawal":"سحب"};
+ let o=`<h2>${A?"Masarefy report":"تقرير مصاريفي"} ${y} (${c})</h2><table><tr>${h(A?"Month":"الشهر")}${h(A?"Income":"الدخل")}${h(A?"Expenses":"المصروفات")}${h(A?"Saved":"التحويش")}</tr>`;
+ Y.mon.forEach(m=>o+=`<tr>${d(m.n)}${d(f(m.i))}${d(f(m.e))}${d(f(m.s))}</tr>`);
+ o+=`<tr>${h(A?"Total":"الإجمالي")}${h(f(Y.ti))}${h(f(Y.te))}${h(f(Y.ts))}</tr></table>`;
+ o+=`<h3>${A?"Entries":"العمليات"}</h3><table><tr>${h(A?"Date":"التاريخ")}${h(A?"Time":"الوقت")}${h(A?"Type":"النوع")}${h(A?"Category":"التصنيف")}${h(A?"Amount":"المبلغ")}${h(A?"Note":"ملاحظة")}</tr>`;
+ [...Y.tx].sort((a,b)=>a.d.localeCompare(b.d)||String(a.id).localeCompare(String(b.id))).forEach(x=>o+=`<tr>${d(x.d)}${d(x.tm?t12(x.tm):"")}${d(tn[x.t])}${d(x.t==="s"||x.t==="w"?"":esc(tc(x.c)))}${d(f(x.a))}${d(esc(x.n||""))}</tr>`);
+ return o+"</table>"}
+function yearRender(){const A=L_(),y=cur.getFullYear(),Y=yearData(y);
+ $("yh").textContent=(A?"📅 Yearly expenses ":"📅 المصاريف السنوية ")+y+(A?" (Jan to Dec)":" (يناير إلى ديسمبر)");
+ $("yt").textContent=f(Y.te)+" "+cs();
+ $("ym").innerHTML=Y.mon.map(m=>`<div class="ymr"><span>${m.n}</span><b>${f(m.e)}</b></div>`).join("")}
+$("ex").onclick=()=>{const A=L_();$("et").textContent=(A?"Export year ":"تصدير سنة ")+cur.getFullYear();$("en").textContent=A?"Choose the file type. It includes monthly totals and all entries for this year.":"اختار نوع الملف. فيه إجمالي كل شهر وكل عمليات السنة دي.";$("xx").textContent=A?"📊 Excel":"📊 إكسل (Excel)";$("xp").textContent=A?"📄 PDF":"📄 بي دي إف (PDF)";$("xc").textContent=A?"Cancel":"إلغاء";$("em").classList.add("on")};
+$("xc").onclick=()=>$("em").classList.remove("on");
+$("xx").onclick=()=>{const y=cur.getFullYear(),A=L_(),html='<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="utf-8"></head><body dir="'+(A?"ltr":"rtl")+'">'+reportHTML(y)+"</body></html>";
+ const b=new Blob(["\ufeff"+html],{type:"application/vnd.ms-excel;charset=utf-8"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="masarefy-"+y+".xls";document.body.appendChild(a);a.click();a.remove();$("em").classList.remove("on")};
+$("xp").onclick=()=>{const y=cur.getFullYear();$("pr").innerHTML=reportHTML(y);$("em").classList.remove("on");document.body.classList.add("printing");setTimeout(()=>{window.print();setTimeout(()=>{document.body.classList.remove("printing");$("pr").innerHTML=""},500)},150)};
 function applyLang(){const en=L_();
  document.documentElement.lang=en?"en":"ar";document.documentElement.dir=en?"ltr":"rtl";
  document.title=en?"My Expenses":"مصاريفي";
@@ -211,7 +239,7 @@ function applyLang(){const en=L_();
  const c=ctry(),d=c[5];$("amt").step=d?"0."+"0".repeat(d-1)+"1":"1";$("amt").placeholder=d?"0."+"0".repeat(d):"0";
  $("al").textContent=(en?"Amount (":"المبلغ (")+cs()+")";
  $("ccn").textContent=en?`Currency: ${c[3]} · ${d} decimals · Time zone: ${c[6]}`:`العملة: ${c[4]} (${c[3]}) · ${d} خانات عشرية · التوقيت: ${c[6]}`;
- fillCountries();fillCats();render();tick()}
+ fillCountries();fillCats();render();tick();$("ex").textContent=en?"📤 Export":"📤 تصدير"}
 $("lg").onclick=()=>{D.set.lang=L_()?"ar":"en";save();applyLang()};
 $("cc").onchange=e=>{const n=CC.find(c=>c[0]===e.target.value),o=ctry();
  if(n[3]!==o[3]&&D.tx.length+D.open>0){const msg=L_()?`Currency will change from ${o[3]} to ${n[3]}.\nYour saved amounts are NOT converted: they keep the same numbers and just show ${n[3]}.\nContinue?`:`العملة هتتغير من ${o[4]} إلى ${n[4]}.\nالأرقام المسجلة مش هتتحول: هتفضل نفس الأرقام وتظهر بالعملة الجديدة.\nتكمل؟`;
