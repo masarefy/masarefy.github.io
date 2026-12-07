@@ -110,7 +110,7 @@ input,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px
 <input type="file" id="file" accept=".json,application/json" hidden>
 <p class="note" data-i="bkNote"></p></div>
 <div class="card" id="lkcard"><h2 data-i="lockT"></h2><p class="note" id="lks"></p><div class="tools"><button id="lkb1"></button><button id="lkb2"></button><button id="lkb3"></button><button id="lkb4"></button></div><p class="note" data-i="lkNote"></p></div>
-<button id="sh" style="width:100%;margin:4px 0 8px;padding:13px;border-radius:12px;border:1px solid #99f6e4;background:#f0fdfa;color:#0f766e;font-family:inherit;font-size:15px;font-weight:700"></button>
+<button id="sh" style="width:100%;margin:4px 0 8px;padding:13px;border-radius:12px;border:1px solid #99f6e4;background:#f0fdfa;color:#0f766e;font-family:inherit;font-size:15px;font-weight:700"></button><button id="vd" style="display:block;margin:0 auto 10px;padding:8px 16px;border-radius:999px;border:1px solid #99f6e4;background:#fff;color:#0f766e;font-family:inherit;font-size:13px;font-weight:700"></button>
 <button id="rz" style="width:100%;margin:0 0 4px;padding:13px;border-radius:12px;border:1px solid #fca5a5;background:#fff;color:#b91c1c;font-family:inherit;font-size:15px;font-weight:700"></button>
 <div class="cp" dir="rtl">جميع الحقوق محفوظة <span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">M.Abbas &nbsp;-&nbsp; 2026</span></div>
 </main>
@@ -159,7 +159,7 @@ goalT:["🎯 هدف التحويش","🎯 Savings goal"],goalEdit:["تعديل �
 txT:["🧾 العمليات","🧾 Transactions"],recT:["🔁 العمليات الشهرية (تتسجل لوحدها)","🔁 Monthly repeats (added automatically)"],
 recHint:['علشان تضيف واحدة: اضغط "إضافة عملية" وفعّل "كرر كل شهر".','To add one: tap "Add entry" and tick "Repeat every month".'],
 setT:["⚙️ إعدادات ونسخة احتياطية","⚙️ Settings & backup"],country:["الدولة (بتحدد العملة والتوقيت)","Country (sets currency and time zone)"],
-backup:["⬇️ حفظ نسخة احتياطية","⬇️ Save backup"],restore:["⬆️ استرجاع نسخة","⬆️ Restore backup"],opening:["💼 رصيد افتتاحي","💼 Opening balance"],
+backup:["⬇️ حفظ نسخة احتياطية","⬇️ Save backup"],restore:["⬆️ استرجاع النسخة الاحتياطية","⬆️ Restore backup"],opening:["💼 رصيد افتتاحي","💼 Opening balance"],
 bkNote:["بياناتك محفوظة على موبايلك بس. لو مسحت بيانات المتصفح أو غيرت الموبايل بتضيع، فاحفظ نسخة احتياطية من وقت للتاني.","Your data is stored on this phone only. If you clear browser data or change phones it is lost, so save a backup now and then."],
 add:["＋ إضافة عملية","＋ Add entry"],close:["إغلاق","Close"],te:["مصروف","Expense"],ti:["دخل","Income"],ts:["🏦 تحويش","🏦 Save"],tw:["سحب من التحويش","Withdraw savings"],
 category:["التصنيف","Category"],noteL:["ملاحظة (اختياري)","Note (optional)"],notePh:["مثلاً: غدا مع الشباب","e.g. lunch with friends"],dateL:["التاريخ","Date"],
@@ -272,6 +272,7 @@ $("rz").onclick=()=>{const A=L_();
  if(!confirm(A?"Reset ALL data? This deletes every entry, savings, goal, opening balance and monthly repeat. It cannot be undone (save a backup first if unsure).":"متأكد؟ هتتمسح كل البيانات: كل العمليات والتحويش والهدف والرصيد الافتتاحي والعمليات الشهرية، ومش هينفع ترجعها (احفظ نسخة احتياطية الأول لو مش متأكد)."))return;
  if(!confirm(A?"Last check: delete everything now?":"تأكيد أخير: تمسح كل حاجة دلوقتي؟"))return;
  D.tx=[];D.goal=0;D.open=0;D.rec=[];delete D.gh;yopen=false;save();applyLang()};
+$("vd").onclick=async()=>{const o=document.createElement("div");o.style.cssText="position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px";const x=document.createElement("button");x.textContent="✕";x.style.cssText="position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;font-size:18px";const m=document.createElement("div");m.style.cssText="color:#fff;font-family:inherit";m.textContent=document.documentElement.lang=="en"?"Loading...":"جاري التحميل...";o.append(m,x);document.body.appendChild(o);let u;const cl=()=>{o.remove();u&&URL.revokeObjectURL(u)};x.onclick=cl;o.onclick=e=>{if(e.target===o)cl()};try{let t="";for(let i=0;i<5;i++){const r=await fetch("explainer-ar-"+i+".txt");if(!r.ok)throw 0;t+=(await r.text()).trim()}const b=atob(t),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);u=URL.createObjectURL(new Blob([a],{type:"video/mp4"}));const v=document.createElement("video");v.src=u;v.controls=true;v.autoplay=true;v.playsInline=true;v.style.cssText="max-width:100%;max-height:88vh;border-radius:12px";m.remove();o.appendChild(v)}catch(e){m.textContent="تعذر تحميل الفيديو. افتح التطبيق أونلاين وجرب تاني"}};
 $("sh").onclick=async()=>{const A=L_(),u="https://masarefy.github.io/",t=A?"Masarefy: a free expense tracker":"مصاريفي: تطبيق مجاني لتسجيل المصاريف";
  if(navigator.share){try{await navigator.share({title:t,text:t,url:u})}catch(e){}return}
  try{await navigator.clipboard.writeText(u);alert(A?"Link copied:\n"+u:"تم نسخ الرابط:\n"+u)}catch(e){prompt(A?"Copy the link:":"انسخ الرابط:",u)}};
@@ -292,7 +293,7 @@ function applyLang(){const en=L_();
  const c=ctry(),d=c[5];$("amt").step=d?"0."+"0".repeat(d-1)+"1":"1";$("amt").placeholder=d?"0."+"0".repeat(d):"0";
  $("al").textContent=(en?"Amount (":"المبلغ (")+cs()+")";
  $("ccn").textContent=en?`Currency: ${c[3]} · ${d} decimals · Time zone: ${c[6]}`:`العملة: ${c[4]} (${c[3]}) · ${d} خانات عشرية · التوقيت: ${c[6]}`;
- fillCountries();fillCur();fillCats();render();tick();$("ex").textContent=en?"📤 Export":"📤 تصدير";$("sh").textContent=en?"🔗 Share the app":"🔗 مشاركة التطبيق";$("rz").textContent=en?"🗑️ Delete all data":"🗑️ حذف كل البيانات"}
+ fillCountries();fillCur();fillCats();render();tick();$("ex").textContent=en?"📤 Export":"📤 تصدير";$("sh").textContent=en?"🔗 Share the app":"🔗 مشاركة التطبيق";$("vd").textContent=en?"🎬 Explainer video":"🎬 فيديو توضيحي";$("rz").textContent=en?"🗑️ Delete all data":"🗑️ حذف كل البيانات"}
 $("lg").onclick=()=>{D.set.lang=L_()?"ar":"en";save();applyLang()};
 $("cc").onchange=e=>{const n=eff(CC.find(c=>c[0]===e.target.value)),o=ctry();
  if(n[3]!==o[3]&&hasData()){const msg=L_()?`Currency will change from ${o[3]} to ${n[3]}.\nYour saved amounts are NOT converted: they keep the same numbers and just show ${n[3]}.\nContinue?`:`العملة هتتغير من ${o[4]} إلى ${n[4]}.\nالأرقام المسجلة مش هتتحول: هتفضل نفس الأرقام وتظهر بالعملة الجديدة.\nتكمل؟`;
