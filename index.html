@@ -48,7 +48,7 @@ h2{font-size:16px;margin:0 0 10px}
 .tx .a{font-weight:700;white-space:nowrap;direction:ltr}
 .tx button{background:none;border:0;color:#94a3b8;font-size:18px}
 .empty{text-align:center;color:#94a3b8;padding:16px}
-.fab{white-space:nowrap;position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 38px);left:50%;transform:translateX(-50%);background:#0f766e;color:#fff;border:0;border-radius:30px;padding:14px 30px;font-size:17px;font-weight:700;font-family:inherit;box-shadow:0 4px 14px rgba(15,118,110,.5)}
+.fab{white-space:nowrap;position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 38px + var(--ib,0px));transition:bottom .2s;left:50%;transform:translateX(-50%);background:#0f766e;color:#fff;border:0;border-radius:30px;padding:14px 30px;font-size:17px;font-weight:700;font-family:inherit;box-shadow:0 4px 14px rgba(15,118,110,.5)}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;z-index:5}
 .modal.on{display:flex}
 #pm{background:transparent;align-items:flex-start;justify-content:flex-start}#pm .sheet{position:absolute;width:130px;max-width:130px;max-height:240px;padding:6px;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.28);border:1px solid #e2e8f0}#pm h2,#pm .btns{display:none}#pm .pk{padding:8px 10px;margin:0 0 3px;font-size:15px;border-radius:8px}
@@ -411,7 +411,8 @@ function modal(steps){const x=T();$$("insmt").textContent=x.t;$$("insml").innerH
 function go(){const x=T();if(dp){dp.prompt();dp.userChoice.finally(()=>{dp=null;ui()})}else if(ios){const sf=/Safari/.test(ua)&&!/CriOS|FxiOS|EdgiOS/.test(ua);modal(sf?x.ml:[x.ot].concat(x.ml))}else modal(x.and)}
 function ui(){const x=T(),inst=std(),can=!inst&&(dp||ios||/Android/.test(ua));$$("ins").style.display=can?"block":"none";$$("ins").textContent=x.b;$$("inst").textContent=x.b;$$("insg").textContent=x.g;
 let hid=false;try{hid=sessionStorage.getItem("masarefy.insx")}catch(e){}
-$$("insb").style.display=(can&&!hid&&!document.documentElement.classList.contains("locked"))?"flex":"none"}
+const sb=can&&!hid&&!document.documentElement.classList.contains("locked");$$("insb").style.display=sb?"flex":"none";document.documentElement.style.setProperty("--ib",sb?($$("insb").offsetHeight+16)+"px":"0px")}
+addEventListener("resize",()=>{if($$("insb").style.display==="flex")document.documentElement.style.setProperty("--ib",($$("insb").offsetHeight+16)+"px")});
 $$("ins").onclick=go;$$("insg").onclick=go;$$("insx").onclick=()=>{try{sessionStorage.setItem("masarefy.insx","1")}catch(e){}ui()};$$("insmc").onclick=()=>{$$("insm").style.display="none"};
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;ui()});addEventListener("appinstalled",()=>{dp=null;ui()});
 {const _a=applyLang;applyLang=function(){_a.apply(null,arguments);ui()}}
