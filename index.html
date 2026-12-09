@@ -409,11 +409,11 @@ en:{b:"📲 Install the app on your phone",g:"Install",t:"Install Masarefy on yo
 const T=()=>S[D.set.lang==="en"?"en":"ar"],$$=id=>document.getElementById(id);
 function modal(steps){const x=T();$$("insmt").textContent=x.t;$$("insml").innerHTML=steps.map(a=>"<li>"+a+"</li>").join("");$$("insmc").textContent=x.ok;$$("insm").style.display="flex"}
 function go(){const x=T();if(dp){dp.prompt();dp.userChoice.finally(()=>{dp=null;ui()})}else if(ios){const sf=/Safari/.test(ua)&&!/CriOS|FxiOS|EdgiOS/.test(ua);modal(sf?x.ml:[x.ot].concat(x.ml))}else modal(x.and)}
-function ui(){const x=T(),inst=std(),can=!inst&&(dp||ios||/Android/.test(ua));$$("ins").style.display=can?"block":"none";$$("ins").textContent=x.b;$$("inst").textContent=x.b;$$("insg").textContent=x.g;
-let hid=false;try{hid=sessionStorage.getItem("masarefy.insx")}catch(e){}
+function ui(){const x=T(),inst=std(),can=!inst;$$("ins").style.display=can?"block":"none";$$("ins").textContent=x.b;$$("inst").textContent=x.b;$$("insg").textContent=x.g;
+let hid=window.__insx;
 const sb=can&&!hid&&!document.documentElement.classList.contains("locked");$$("insb").style.display=sb?"flex":"none";document.documentElement.style.setProperty("--ib",sb?($$("insb").offsetHeight+16)+"px":"0px")}
 addEventListener("resize",()=>{if($$("insb").style.display==="flex")document.documentElement.style.setProperty("--ib",($$("insb").offsetHeight+16)+"px")});
-$$("ins").onclick=go;$$("insg").onclick=go;$$("insx").onclick=()=>{try{sessionStorage.setItem("masarefy.insx","1")}catch(e){}ui()};$$("insmc").onclick=()=>{$$("insm").style.display="none"};
+$$("ins").onclick=go;$$("insg").onclick=go;$$("insx").onclick=()=>{window.__insx=1;ui()};$$("insmc").onclick=()=>{$$("insm").style.display="none"};
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;ui()});addEventListener("appinstalled",()=>{dp=null;ui()});
 {const _a=applyLang;applyLang=function(){_a.apply(null,arguments);ui()}}
 ui()}
