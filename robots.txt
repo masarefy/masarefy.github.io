@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://masarefy.github.io/sitemap.xml
